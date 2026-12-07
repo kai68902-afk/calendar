@@ -3,32 +3,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050a14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ลงเวลา"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ลงเวลางาน + บัญชีรายรับรายจ่าย</title>
 <style>
-:root{--bg:#050a14;--card:#0a1424;--tx:#d8f6ff;--mu:#7fa3b8;--bd:#17405a;--ac:#22e5ff;--acbg:#07303d;--rd:#ff5a7a;--rdbg:#3a0f1c;--gn:#3dffb0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="alt"]{--bg:#0a0514;--card:#140a24;--tx:#f0e0ff;--mu:#a98cc9;--bd:#4a2a7a;--ac:#c77dff;--acbg:#2a1245;--gn:#7dffcf}
+:root{--bg:#060c18;--card:#0d1930;--tx:#f4fcff;--mu:#b4cedb;--bd:#2c6485;--in:#13233f;--ac:#22e5ff;--acbg:#07303d;--rd:#ff6b87;--gn:#3dffb0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="alt"]{--bg:#0b0618;--card:#1a0f30;--tx:#fbf3ff;--mu:#cfb9e6;--bd:#6a3fa8;--in:#241440;--ac:#c77dff;--acbg:#2a1245;--gn:#7dffcf}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Noto Sans Thai","Sarabun",sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(var(--ac) 1px,transparent 1px),linear-gradient(90deg,var(--ac) 1px,transparent 1px);background-size:34px 34px}
-main{max-width:640px;margin:0 auto;padding:12px}
-.hd{font:500 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--ac);margin:2px 0 10px;text-shadow:0 0 8px var(--ac)}.hd span{float:right;color:var(--gn);font-size:11px;letter-spacing:.1em}
-h2{font-size:15px;font-weight:500;margin:0 0 10px;letter-spacing:.04em;color:var(--ac)}h2::before{content:"▸ "}
-.card{background:var(--card);border:1px solid var(--bd);border-top:2px solid var(--ac);border-radius:4px;padding:14px;margin-bottom:12px;box-shadow:0 0 16px color-mix(in srgb,var(--ac) 14%,transparent),inset 0 0 24px color-mix(in srgb,var(--ac) 6%,transparent)}
-.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1}
-button,input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:8px 10px;min-height:38px}
-button{cursor:pointer;transition:box-shadow .15s,border-color .15s}button:hover{border-color:var(--ac);box-shadow:0 0 10px color-mix(in srgb,var(--ac) 45%,transparent)}
-input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 10px color-mix(in srgb,var(--ac) 45%,transparent)}
-button.p{background:var(--ac);color:#001018;border-color:var(--ac);font-weight:500;box-shadow:0 0 12px color-mix(in srgb,var(--ac) 50%,transparent)}button.on{background:var(--acbg);border-color:var(--ac);color:var(--ac);box-shadow:0 0 10px color-mix(in srgb,var(--ac) 40%,transparent)}button.d{color:var(--rd)}button.s{min-height:30px;padding:2px 8px;font-size:13px}
-label{display:block;font-size:12px;color:var(--mu);margin-bottom:2px;letter-spacing:.03em}
-.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.g>div{min-width:0}.g input,.g select{width:100%}
-.big{font:500 36px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--ac);text-shadow:0 0 14px var(--ac);font-variant-numeric:tabular-nums}.mu{color:var(--mu);font-size:13px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Noto Sans Thai","Sarabun",sans-serif;padding-bottom:100px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 12% 0%,color-mix(in srgb,var(--ac) 18%,transparent),transparent),radial-gradient(55% 40% at 100% 100%,color-mix(in srgb,var(--ac) 11%,transparent),transparent)}
+main{max-width:560px;margin:0 auto;padding:16px 22px}
+.hd{font:500 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:var(--ac);margin:2px 0 18px}.hd span{float:right;color:var(--gn);font-size:11px;letter-spacing:.1em}
+h2{font-size:13px;font-weight:500;letter-spacing:.14em;color:var(--ac);margin:0 0 14px;display:flex;align-items:center;gap:12px}h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 55%,transparent),transparent)}
+.card{margin-bottom:34px}
+#p1>.card:first-child{padding:30px 0 10px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--ac) 15%,transparent),transparent 72%)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;margin:0;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tabs button{flex:1;border-radius:0;background:none;color:var(--mu);padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));border-top:2px solid transparent;font-size:15px}
+.tabs button.on{color:var(--ac);border-top-color:var(--ac);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 14%,transparent),transparent)}
+button,input,select{font:inherit;color:var(--tx)}
+input,select{background:transparent;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:8px 0;min-height:42px}
+option{background:var(--card)}
+input:focus,select:focus{outline:none;border-bottom-color:var(--ac);box-shadow:0 1px 0 var(--ac)}
+input[type=file]{font-size:13px;color:var(--mu);padding:6px 0;min-height:0;border-bottom:0}
+input[type=file]::file-selector-button{border:0;border-radius:999px;padding:6px 14px;margin-right:10px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font:inherit;font-size:13px}
+button{cursor:pointer;border:0;border-radius:999px;padding:10px 20px;min-height:44px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);transition:filter .15s}button:hover{filter:brightness(1.25)}
+button.p{background:var(--ac);color:#001018;font-weight:500;box-shadow:0 0 18px color-mix(in srgb,var(--ac) 35%,transparent)}
+button.d{background:transparent;color:var(--rd)}button.s{min-height:32px;padding:2px 12px;font-size:14px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:2px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-bottom:14px}.g>div{min-width:0}.g input,.g select{width:100%}
+.big{font:500 56px/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;color:var(--ac);text-shadow:0 0 18px color-mix(in srgb,var(--ac) 55%,transparent);font-variant-numeric:tabular-nums;margin:6px 0}
+.mu{color:var(--mu);font-size:14px}
 .pulse{color:var(--gn);animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.45}}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd)}.row:first-child{border-top:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-top:1px solid color-mix(in srgb,var(--bd) 55%,transparent)}.row:first-child{border-top:0}
 .inc{color:var(--gn)}.exp{color:var(--rd)}
-.m{background:var(--acbg);border-left:2px solid var(--ac);border-radius:2px;padding:10px}.m b{display:block;font:500 18px ui-monospace,Menlo,Consolas,monospace}
-.bar{height:6px;border-radius:1px;background:var(--rd);box-shadow:0 0 8px var(--rd)}.thumbs img{width:44px;height:44px;object-fit:cover;border-radius:3px;border:1px solid var(--bd);margin:4px 4px 0 0;cursor:pointer}
-.hide{display:none}details summary{cursor:pointer;font-weight:500;color:var(--ac)}#viewer{text-align:center}#viewer img{max-width:100%;border-radius:4px}
+.m{padding:0}.m b{display:block;font:500 26px/1.3 ui-monospace,Menlo,Consolas,monospace}
+.bar{height:6px;border-radius:3px;background:var(--rd)}.thumbs img{width:48px;height:48px;object-fit:cover;border-radius:8px;margin:6px 6px 0 0;cursor:pointer}
+.hide{display:none}details summary{cursor:pointer;color:var(--ac);padding:6px 0}#viewer{text-align:center}#viewer img{max-width:100%;border-radius:10px}
+.sum{background:color-mix(in srgb,var(--ac) 10%,var(--card));border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.sumv{font:500 38px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ac);margin:2px 0}.sumline{font-size:15px;margin-top:4px}
+#mdl{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#mdl.hide{display:none}
+.sheet{width:min(440px,100%);background:var(--card);border-radius:22px;padding:24px 22px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 36px color-mix(in srgb,var(--ac) 20%,transparent);animation:up .22s ease-out}.sheet p{font-size:17px;margin:0 0 20px}.acts{display:flex;gap:10px}.acts button{flex:1}
+@keyframes up{from{transform:translateY(28px);opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);opacity:0;pointer-events:none;z-index:40;max-width:88vw;text-align:center;padding:11px 20px;border-radius:999px;font-size:14px;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--tx);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 45%,transparent),0 8px 24px rgba(0,0,0,.4);transition:opacity .25s,transform .25s}#toast.on{opacity:1;transform:translate(-50%,0)}
+::placeholder{color:var(--mu);opacity:.6}
 </style></head><body><main>
 <div class="hd">◢ TIME·LEDGER<span>● SYS ONLINE</span></div>
-<div class="tabs"><button id="t1" class="on">ลงเวลางาน</button><button id="t2">บัญชี</button></div>
+<div class="tabs"><button id="t1" class="on">ลงเวลางาน</button><button id="t2">บัญชี</button><button id="t3">รายงาน</button></div>
 <div class="g"><div><label>เดือน</label><input type="month" id="mon"></div><div><label>&nbsp;</label><button id="theme" style="width:100%">สลับสีธีม</button></div></div>
 
 <section id="p1">
@@ -38,20 +54,11 @@ label{display:block;font-size:12px;color:var(--mu);margin-bottom:2px;letter-spac
 <div style="display:flex;gap:8px"><button class="p" id="go" style="flex:1;min-height:46px">เข้างาน</button><button id="brk" class="hide" style="flex:1;min-height:46px">เริ่มพัก</button></div></div>
 
 <div class="card"><h2>สรุปเดือนนี้</h2>
-<div class="g"><div class="m"><span class="mu">ชั่วโมงสุทธิ</span><b id="sH">0</b></div><div class="m"><span class="mu">ชั่วโมง OT</span><b id="sO">0</b></div><div class="m"><span class="mu">ค่าแรงรวม</span><b id="sP">฿0</b></div><div class="m"><span class="mu">วันที่ทำงาน</span><b id="sD">0</b></div></div>
-<button id="toLedger" style="width:100%">บันทึกค่าแรงเดือนนี้เป็นรายรับ</button><div class="mu" id="tlMsg" style="margin-top:6px"></div></div>
+<div class="sum"><div class="mu">ค่าแรงรวมเดือนนี้</div><div class="sumv" id="sP">฿0</div><div class="sumline"><span id="sH">0</span> ชม. · OT <span id="sO">0</span> ชม. · <span id="sD">0</span> วัน</div></div>
+<button id="toLedger" style="width:100%">บันทึกค่าแรงเดือนนี้เป็นรายรับ</button></div>
 
-<div class="card"><h2>บันทึกเวลา</h2><div id="logs"></div></div>
+<div class="card"><h2>รายได้แต่ละวัน</h2><div id="logs"></div></div>
 
-<div class="card"><details><summary>เพิ่มเวลาย้อนหลัง</summary><div style="margin-top:10px">
-<div class="g"><div><label>วันที่</label><input type="date" id="bD"></div><div></div><div><label>เวลาเข้า</label><input type="time" id="bI" value="08:00"></div><div><label>เวลาออก</label><input type="time" id="bO" value="17:00"></div><div><label>พักรวม (นาที)</label><input type="number" id="bK" min="0" step="1" placeholder="ว่าง = ค่าเริ่มต้น"></div></div>
-<button class="p" id="bAdd" style="width:100%">เพิ่มเวลา</button><div class="mu" id="bMsg" style="margin-top:6px"></div></div></details></div>
-
-<div class="card"><details><summary>ตั้งค่าค่าแรง</summary><div style="margin-top:10px">
-<div class="g"><div><label>รูปแบบค่าแรง</label><select id="wT"><option value="h">รายชั่วโมง</option><option value="d">รายวัน</option></select></div><div><label id="wRL">ค่าแรง (บาท/ชั่วโมง)</label><input type="number" id="wR" min="0" step="any"></div>
-<div><label>ชั่วโมงทำงานปกติ/วัน</label><input type="number" id="wN" min="1" step="any"></div><div><label>อัตรา OT (เท่า)</label><input type="number" id="wOT" min="1" step="any"></div>
-<div><label>เวลาพักเริ่มต้น/วัน (ชม.)</label><input type="number" id="wB" min="0" step="any"></div></div>
-<div class="mu">ถ้ากดปุ่ม "เริ่มพัก" ระบบหักตามเวลาพักจริง (พักได้หลายช่วง) ถ้าไม่กดเลยจะหักเวลาพักเริ่มต้นเมื่อทำงานเกิน 5 ชม. · OT = ชั่วโมงที่เกินเวลาปกติของวันนั้น · ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้</div></div></details></div>
 </section>
 
 <section id="p2" class="hide">
@@ -72,6 +79,19 @@ label{display:block;font-size:12px;color:var(--mu);margin-bottom:2px;letter-spac
 
 <div class="card"><h2>รายการ</h2><div class="g"><div><input id="q" placeholder="ค้นหารายละเอียด"></div><div><select id="fT"><option value="">ทั้งหมด</option><option value="i">รายรับ</option><option value="e">รายจ่าย</option></select></div></div><div id="tx"></div></div>
 
+</section>
+<section id="p3" class="hide">
+<div class="card"><h2>สรุปเดือนนี้</h2>
+<div class="sum"><div class="mu">รายรับ − รายจ่าย</div><div class="sumv" id="rN">฿0</div><div class="sumline">ค่าแรง <span id="rW">฿0</span> · รายรับ <span class="inc" id="rI">฿0</span> · รายจ่าย <span class="exp" id="rE">฿0</span></div></div></div>
+<div class="card"><details><summary>ตั้งค่าค่าแรง</summary><div style="margin-top:10px">
+<div class="g"><div><label>รูปแบบค่าแรง</label><select id="wT"><option value="h">รายชั่วโมง</option><option value="d">รายวัน</option></select></div><div><label id="wRL">ค่าแรง (บาท/ชั่วโมง)</label><input type="number" id="wR" min="0" step="any"></div>
+<div><label>ชั่วโมงทำงานปกติ/วัน</label><input type="number" id="wN" min="1" step="any"></div><div><label>อัตรา OT (เท่า)</label><input type="number" id="wOT" min="1" step="any"></div>
+<div><label>เวลาพักเริ่มต้น/วัน (ชม.)</label><input type="number" id="wB" min="0" step="any"></div></div>
+<div class="mu">ถ้ากดปุ่ม "เริ่มพัก" ระบบหักตามเวลาพักจริง (พักได้หลายช่วง) ถ้าไม่กดเลยจะหักเวลาพักเริ่มต้นเมื่อทำงานเกิน 5 ชม. · OT = ชั่วโมงที่เกินเวลาปกติของวันนั้น · ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้</div></div></details></div>
+<div class="card"><details><summary>เพิ่มเวลาย้อนหลัง</summary><div style="margin-top:10px">
+<div class="g"><div><label>วันที่</label><input type="date" id="bD"></div><div></div><div><label>เวลาเข้า</label><input type="time" id="bI" value="08:00"></div><div><label>เวลาออก</label><input type="time" id="bO" value="17:00"></div><div><label>พักรวม (นาที)</label><input type="number" id="bK" min="0" step="1" placeholder="ว่าง = ค่าเริ่มต้น"></div></div>
+<button class="p" id="bAdd" style="width:100%">เพิ่มเวลา</button><div class="mu" id="bMsg" style="margin-top:6px"></div></div></details></div>
+
 <div class="card"><h2>ส่งออกรูปสรุป</h2>
 <div class="g"><div><label>ตั้งแต่</label><input type="date" id="eF"></div><div><label>ถึง</label><input type="date" id="eT"></div></div>
 <button id="eGo" style="width:100%">สร้างรูปสรุป</button><div id="viewer" style="margin-top:10px"></div>
@@ -82,8 +102,11 @@ label{display:block;font-size:12px;color:var(--mu);margin-bottom:2px;letter-spac
 </section>
 <div id="big" class="card hide" style="text-align:center"><img id="bigImg" style="max-width:100%;border-radius:8px"><br><button id="bigX" style="margin-top:8px">ปิดรูป</button></div>
 </main>
+<div id="mdl" class="hide"><div class="sheet"><p id="mT"></p><div class="acts"><button id="mN">ยกเลิก</button><button class="p" id="mY">ยืนยัน</button></div></div></div><div id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
+let _tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function ask(m,y){return new Promise(r=>{$('mT').textContent=m;$('mY').textContent=y||'ยืนยัน';$('mdl').classList.remove('hide');const f=v=>{$('mdl').classList.add('hide');$('mY').onclick=$('mN').onclick=$('mdl').onclick=null;r(v)};$('mY').onclick=()=>f(true);$('mN').onclick=()=>f(false);$('mdl').onclick=e=>{if(e.target===$('mdl'))f(false)}})}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='tl_v1';
 let S={cfg:{type:'h',rate:60,norm:8,ot:1.5,brk:1},init:0,logs:[],tx:[],cats:['อาหาร','เดินทาง','ของใช้','ค่าที่พัก','อื่นๆ'],run:null};
@@ -91,7 +114,7 @@ try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catc
 let storeOK=true;
 if(typeof S.run==='number')S.run={start:S.run,br:[]};
 try{if(localStorage.getItem('tl_theme')==='alt')document.documentElement.dataset.theme='alt'}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(storeOK){storeOK=false;alert('พื้นที่เก็บข้อมูลเต็ม ลบรูปหรือรายการเก่าบางส่วนก่อน')}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(storeOK){storeOK=false;toast('พื้นที่เก็บข้อมูลเต็ม ลบรูปหรือรายการเก่าบางส่วนก่อน')}}}
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
@@ -104,31 +127,33 @@ function calc(l){const c=S.cfg;let w=(l.end-l.start)/36e5;const bs=(l.br||[]).re
 const hr=c.type==='d'?c.rate/c.norm:c.rate;const n=Math.min(net,c.norm),o=Math.max(0,net-c.norm);
 return{net,ot:o,pay:hr*n+hr*o*c.ot,bs:has?bs:(w>5?c.brk:0)}}
 
-function show(p){$('p1').classList.toggle('hide',p!==1);$('p2').classList.toggle('hide',p!==2);$('t1').classList.toggle('on',p===1);$('t2').classList.toggle('on',p===2)}
-$('t1').onclick=()=>show(1);$('t2').onclick=()=>show(2);
+function show(p){[1,2,3].forEach(i=>{$('p'+i).classList.toggle('hide',p!==i);$('t'+i).classList.toggle('on',p===i)});window.scrollTo(0,0)}
+[1,2,3].forEach(i=>$('t'+i).onclick=()=>show(i));
 $('theme').onclick=()=>{const r=document.documentElement;const a=r.dataset.theme==='alt'?'':'alt';if(a)r.dataset.theme=a;else delete r.dataset.theme;try{localStorage.setItem('tl_theme',a)}catch(e){}};
 $('mon').onchange=render;
 
-$('go').onclick=()=>{if(S.run){const r=S.run,n=Date.now();const br=r.br.map(b=>b.e?b:{s:b.s,e:n});S.run=null;S.logs.push({id:n,start:r.start,end:n,br})}else S.run={start:Date.now(),br:[]};save();render()};
-$('brk').onclick=()=>{const r=S.run;if(!r)return;const o=r.br.find(b=>!b.e);if(o)o.e=Date.now();else r.br.push({s:Date.now()});save();render()};
+$('go').onclick=()=>{if(S.run){const r=S.run,n=Date.now();const br=r.br.map(b=>b.e?b:{s:b.s,e:n});S.run=null;S.logs.push({id:n,start:r.start,end:n,br})}else S.run={start:Date.now(),br:[]};save();render();toast(S.run?'เข้างานแล้ว · '+hm(S.run.start):'ออกงานแล้ว · บันทึกเวลาเรียบร้อย')};
+$('brk').onclick=()=>{const r=S.run;if(!r)return;const o=r.br.find(b=>!b.e);if(o)o.e=Date.now();else r.br.push({s:Date.now()});save();render();toast(o?'กลับมาทำงานแล้ว':'เริ่มพักแล้ว')};
 setInterval(tick,1000);
 function tick(){if(!S.run){$('clk').textContent='00:00:00';return}const r=S.run,n=Date.now();const bm=r.br.reduce((a,b)=>a+((b.e||n)-b.s),0);const s=Math.max(0,Math.floor((n-r.start-bm)/1000));$('clk').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
 const l=calc({start:r.start,end:n,br:r.br});$('live').textContent=(r.br.some(b=>!b.e)?'กำลังพัก · ':'')+'ประมาณการวันนี้ ฿'+fmt(l.pay)+' · OT '+f1(l.ot)+' ชม.'}
 
 $('bAdd').onclick=()=>{const d=$('bD').value,i=$('bI').value,o=$('bO').value;if(!d||!i||!o){$('bMsg').textContent='กรอกวันที่และเวลาให้ครบ';return}
 const st=new Date(d+'T'+i).getTime();let en=new Date(d+'T'+o).getTime();if(en<=st)en+=864e5;
-const bk=$('bK').value;S.logs.push({id:Date.now(),start:st,end:en,bm:bk===''?null:Math.max(0,parseFloat(bk)||0)});save();$('bMsg').textContent='เพิ่มแล้ว';render()};
+const bk=$('bK').value;S.logs.push({id:Date.now(),start:st,end:en,bm:bk===''?null:Math.max(0,parseFloat(bk)||0)});save();$('bMsg').textContent='';toast('เพิ่มเวลาย้อนหลังแล้ว · ดูที่หน้าลงเวลา');render()};
 
 const cfgMap={wT:'type',wR:'rate',wN:'norm',wOT:'ot',wB:'brk'};
 for(const k in cfgMap){const el=$(k);el.value=S.cfg[cfgMap[k]];el.onchange=()=>{let v=el.value;if(k!=='wT'){v=parseFloat(v);if(!(v>=0))v=S.cfg[cfgMap[k]]}S.cfg[cfgMap[k]]=v;if(k==='wN'&&!(v>0))S.cfg.norm=8;save();render()}}
 $('ini').value=S.init;$('ini').onchange=()=>{S.init=parseFloat($('ini').value)||0;save();render()};
 
+function byDay(ls){const c=S.cfg,hr=c.type==='d'?c.rate/c.norm:c.rate,m={};ls.forEach(l=>{const d=ymd(new Date(l.start));(m[d]=m[d]||{d,logs:[],net:0,bs:0}).logs.push(l)});
+return Object.values(m).sort((a,b)=>b.d.localeCompare(a.d)).map(x=>{x.logs.sort((a,b)=>a.start-b.start);x.logs.forEach(l=>{const k=calc(l);x.net+=k.net;x.bs+=k.bs});const n=Math.min(x.net,c.norm);x.ot=Math.max(0,x.net-c.norm);x.pay=hr*n+hr*x.ot*c.ot;return x})}
 function monthLogs(){return S.logs.filter(l=>ymd(new Date(l.start)).slice(0,7)===mon()).sort((a,b)=>b.start-a.start)}
-$('toLedger').onclick=()=>{const ls=monthLogs();const p=ls.reduce((a,l)=>a+calc(l).pay,0);
-if(p<=0){$('tlMsg').textContent='ยังไม่มีค่าแรงในเดือนนี้';return}
+$('toLedger').onclick=()=>{const p=byDay(monthLogs()).reduce((a,x)=>a+x.pay,0);
+if(p<=0){({set textContent(v){toast(v)}}).textContent='ยังไม่มีค่าแรงในเดือนนี้';return}
 const tag='ค่าแรง '+mon();const ex=S.tx.find(t=>t.wage===mon());
-if(ex){ex.amt=Math.round(p*100)/100;$('tlMsg').textContent='อัปเดตรายรับค่าแรงเดือนนี้แล้ว ฿'+fmt(p)}
-else{S.tx.push({id:Date.now(),type:'i',cat:'ค่าแรง',amt:Math.round(p*100)/100,note:tag,date:mon()+'-28',wage:mon(),imgs:[]});$('tlMsg').textContent='บันทึกเป็นรายรับแล้ว ฿'+fmt(p)}
+if(ex){ex.amt=Math.round(p*100)/100;({set textContent(v){toast(v)}}).textContent='อัปเดตรายรับค่าแรงเดือนนี้แล้ว ฿'+fmt(p)}
+else{S.tx.push({id:Date.now(),type:'i',cat:'ค่าแรง',amt:Math.round(p*100)/100,note:tag,date:mon()+'-28',wage:mon(),imgs:[]});({set textContent(v){toast(v)}}).textContent='บันทึกเป็นรายรับแล้ว ฿'+fmt(p)}
 save();render(true)};
 
 function catOpts(){const c=S.cats.concat(['ค่าแรง']);$('xC').innerHTML=c.map(x=>'<option>'+esc(x)+'</option>').join('')}
@@ -137,24 +162,28 @@ function compress(file){return new Promise(res=>{const r=new FileReader();r.onlo
 $('xAdd').onclick=async()=>{const a=parseFloat($('xA').value);if(!(a>0)){$('xMsg').textContent='กรอกจำนวนเงินมากกว่า 0';return}
 const files=[...$('xB').files,...$('xS').files];const imgs=[];for(const f of files){const d=await compress(f);if(d)imgs.push(d)}
 S.tx.push({id:Date.now(),type:$('xT').value,cat:$('xC').value,amt:a,note:$('xN').value.trim(),date:$('xD').value||ymd(new Date()),imgs});
-$('xA').value='';$('xN').value='';$('xB').value='';$('xS').value='';$('xMsg').textContent='เพิ่มรายการแล้ว';save();render(true)};
+$('xA').value='';$('xN').value='';$('xB').value='';$('xS').value='';$('xMsg').textContent='';toast('เพิ่มรายการแล้ว');save();render(true)};
 ['q','fT'].forEach(i=>$(i).oninput=render);
 $('bigX').onclick=()=>$('big').classList.add('hide');
 
 function render(){
 catOpts();const c=S.cfg;$('wRL').textContent=c.type==='d'?'ค่าแรง (บาท/วัน)':'ค่าแรง (บาท/ชั่วโมง)';
 const ob=S.run&&S.run.br.some(b=>!b.e);$('st').textContent=S.run?(ob?'กำลังพัก':'กำลังทำงาน')+' · เข้างาน '+hm(S.run.start)+' · พักแล้ว '+S.run.br.length+' ช่วง':'ยังไม่ได้เข้างาน';$('st').className='mu'+(S.run?' pulse':'');$('go').textContent=S.run?'ออกงาน':'เข้างาน';$('go').className=S.run?'':'p';$('brk').classList.toggle('hide',!S.run);$('brk').textContent=ob?'กลับมาทำงาน':'เริ่มพัก';$('live').textContent=S.run?$('live').textContent:'';tick();
-const ls=monthLogs();let H=0,O=0,P=0;const days=new Set();
-$('logs').innerHTML=ls.length?ls.map(l=>{const k=calc(l);H+=k.net;O+=k.ot;P+=k.pay;days.add(ymd(new Date(l.start)));
-return '<div class="row"><div><b>'+ymd(new Date(l.start)).split('-').reverse().join('/')+'</b> '+hm(l.start)+'–'+hm(l.end)+'<div class="mu">'+f1(k.net)+' ชม.'+(k.bs>0?' · พัก '+Math.round(k.bs*60)+' นาที':'')+(k.ot>0?' · OT '+f1(k.ot):'')+' · ฿'+fmt(k.pay)+'</div>'+(l.br&&l.br.length?'<div class="mu">พัก: '+l.br.map(b=>hm(b.s)+'–'+hm(b.e)).join(', ')+'</div>':'')+'</div><button class="s d" data-dl="'+l.id+'">ลบ</button></div>'}).join(''):'<div class="mu">ยังไม่มีบันทึกในเดือนนี้</div>';
+const ds=byDay(monthLogs());let H=0,O=0,P=0;ds.forEach(x=>{H+=x.net;O+=x.ot;P+=x.pay});const days=new Set(ds.map(x=>x.d));const mx=Math.max(1,...ds.map(x=>x.pay));
+const WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
+$('logs').innerHTML=ds.length?ds.map(x=>{const dt=new Date(x.d+'T00:00');
+return '<div style="margin-bottom:22px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>'+WD[dt.getDay()]+' '+x.d.split('-').reverse().slice(0,2).join('/')+'</b><span class="inc" style="font:500 22px ui-monospace,Menlo,Consolas,monospace">฿'+fmt(x.pay)+'</span></div>'
++'<div class="bar" style="background:var(--ac);height:3px;margin:6px 0;width:'+Math.max(3,x.pay/mx*100)+'%"></div>'
++'<div class="mu">รวม '+f1(x.net)+' ชม.'+(x.ot>0?' · OT '+f1(x.ot)+' ชม.':'')+(x.bs>0?' · พัก '+Math.round(x.bs*60)+' นาที':'')+'</div>'
++x.logs.map(l=>{const k=calc(l);return '<div class="row" style="padding:8px 0"><div><span>'+hm(l.start)+'–'+hm(l.end)+'</span> <span class="mu">'+f1(k.net)+' ชม.</span>'+(l.br&&l.br.length?'<div class="mu">พัก: '+l.br.map(b=>hm(b.s)+'–'+hm(b.e)).join(', ')+'</div>':'')+'</div><button class="s d" data-dl="'+l.id+'">ลบ</button></div>'}).join('')+'</div>'}).join(''):'<div class="mu">ยังไม่มีบันทึกในเดือนนี้</div>';
 $('sH').textContent=f1(H);$('sO').textContent=f1(O);$('sP').textContent='฿'+fmt(P);$('sD').textContent=days.size;
-document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{if(b.dataset.c){S.logs=S.logs.filter(l=>l.id!=b.dataset.dl);save();render()}else{b.dataset.c=1;b.textContent='ยืนยันลบ'}});
+document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{if(await ask('ลบบันทึกเวลานี้ใช่ไหม','ลบ')){S.logs=S.logs.filter(l=>l.id!=b.dataset.dl);save();render();toast('ลบแล้ว')}});
 
 const all=S.tx;const net=all.reduce((a,t)=>a+(t.type==='i'?t.amt:-t.amt),0);const bal=S.init+net;
 $('bal').textContent='฿'+fmt(bal);$('bal').style.color=bal<0?'var(--rd)':'var(--tx)';
 const mt=all.filter(t=>t.date.slice(0,7)===mon());
 const mi=mt.filter(t=>t.type==='i').reduce((a,t)=>a+t.amt,0),me=mt.filter(t=>t.type==='e').reduce((a,t)=>a+t.amt,0);
-$('mi').textContent='฿'+fmt(mi);$('me').textContent='฿'+fmt(me);
+$('mi').textContent='฿'+fmt(mi);$('me').textContent='฿'+fmt(me);$('rW').textContent='฿'+fmt(P);$('rI').textContent='฿'+fmt(mi);$('rE').textContent='฿'+fmt(me);$('rN').textContent='฿'+fmt(mi-me);
 const by={};mt.filter(t=>t.type==='e').forEach(t=>by[t.cat]=(by[t.cat]||0)+t.amt);
 const ent=Object.entries(by).sort((a,b)=>b[1]-a[1]);
 $('cats').innerHTML=ent.length?ent.map(([k,v])=>'<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><span>'+esc(k)+'</span><span class="mu">฿'+fmt(v)+' · '+Math.round(v/me*100)+'%</span></div><div class="bar" style="width:'+Math.max(2,v/ent[0][1]*100)+'%"></div></div>').join(''):'<div class="mu">ยังไม่มีรายจ่ายในเดือนนี้</div>';
@@ -163,7 +192,7 @@ document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{if(S.cats.lengt
 const q=$('q').value.trim().toLowerCase(),ft=$('fT').value;
 const list=mt.filter(t=>(!ft||t.type===ft)&&(!q||(t.note+t.cat).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
 $('tx').innerHTML=list.length?list.map(t=>'<div class="row" style="align-items:flex-start"><div style="min-width:0"><b>'+esc(t.cat)+'</b> <span class="mu">'+t.date.split('-').reverse().join('/')+'</span><div class="mu">'+esc(t.note||'')+'</div>'+(t.imgs&&t.imgs.length?'<div class="thumbs">'+t.imgs.map((s,i)=>'<img src="'+s+'" data-t="'+t.id+'" data-i="'+i+'" alt="รูปแนบ">').join('')+'</div>':'')+'</div><div style="text-align:right"><div class="'+(t.type==='i'?'inc':'exp')+'">'+(t.type==='i'?'+':'−')+fmt(t.amt)+'</div><button class="s d" data-dt="'+t.id+'">ลบ</button></div></div>').join(''):'<div class="mu">ไม่มีรายการ</div>';
-document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{if(b.dataset.c){S.tx=S.tx.filter(t=>t.id!=b.dataset.dt);save();render()}else{b.dataset.c=1;b.textContent='ยืนยัน'}});
+document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=async()=>{if(await ask('ลบรายการนี้ใช่ไหม','ลบ')){S.tx=S.tx.filter(t=>t.id!=b.dataset.dt);save();render();toast('ลบแล้ว')}});
 document.querySelectorAll('[data-t]').forEach(im=>im.onclick=()=>{$('bigImg').src=im.src;$('big').classList.remove('hide');$('big').scrollIntoView()});
 }
 
@@ -181,8 +210,8 @@ rows.forEach((v,i)=>{x.fillStyle=mu;x.font='22px system-ui,sans-serif';x.fillTex
 x.fillStyle=tx;x.font='500 22px system-ui,sans-serif';x.fillText('รายจ่ายตามประเภท',32,290);
 ent.forEach((e,i)=>{const y=330+i*34;x.fillStyle=mu;x.font='20px system-ui,sans-serif';x.fillText(e[0],32,y);x.fillStyle='#d85a30';x.fillRect(220,y-16,Math.max(4,e[1]/ent[0][1]*300),16);x.fillStyle=tx;x.textAlign='right';x.fillText('฿'+fmt(e[1]),688,y);x.textAlign='left'});
 $('viewer').innerHTML='<img alt="รูปสรุป" style="max-width:100%;border-radius:8px;border:.5px solid var(--bd)" src="'+c.toDataURL('image/png')+'">'};
-$('bkE').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();$('bkM').textContent='สร้างไฟล์สำรองแล้ว'};
-$('bkI').onchange=async()=>{const f=$('bkI').files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.logs)||!Array.isArray(d.tx))throw 0;if(!confirm('นำเข้าจะแทนที่ข้อมูลปัจจุบันทั้งหมด ยืนยันหรือไม่'))return;S=Object.assign(S,d);save();location.reload()}catch(e){$('bkM').textContent='ไฟล์ไม่ถูกต้อง'}};
+$('bkE').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('สร้างไฟล์สำรองแล้ว')};
+$('bkI').onchange=async()=>{const f=$('bkI').files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.logs)||!Array.isArray(d.tx))throw 0;if(!await ask('นำเข้าไฟล์นี้จะแทนที่ข้อมูลปัจจุบันทั้งหมด ต้องการทำต่อไหม','นำเข้า'))return;S=Object.assign(S,d);save();location.reload()}catch(e){$('bkM').textContent='ไฟล์ไม่ถูกต้อง'}};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 render();
 </script></body></html>
