@@ -1,36 +1,41 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f6e56"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ลงเวลา"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ลงเวลางาน + บัญชีรายรับรายจ่าย</title>
+<meta name="theme-color" content="#050a14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ลงเวลา"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ลงเวลางาน + บัญชีรายรับรายจ่าย</title>
 <style>
-:root{--bg:#f5f4ef;--card:#fff;--tx:#1f1f1d;--mu:#6b6a64;--bd:#e0ded5;--ac:#0f6e56;--acbg:#e1f5ee;--rd:#a32d2d;--rdbg:#fcebeb;--gn:#3b6d11;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191918;--card:#242422;--tx:#efeee8;--mu:#a3a29a;--bd:#3a3a37;--ac:#5dcaa5;--acbg:#04342c;--rd:#f09595;--rdbg:#501313;--gn:#97c459}}
-:root[data-theme="dark"]{--bg:#191918;--card:#242422;--tx:#efeee8;--mu:#a3a29a;--bd:#3a3a37;--ac:#5dcaa5;--acbg:#04342c;--rd:#f09595;--rdbg:#501313;--gn:#97c459}
+:root{--bg:#050a14;--card:#0a1424;--tx:#d8f6ff;--mu:#7fa3b8;--bd:#17405a;--ac:#22e5ff;--acbg:#07303d;--rd:#ff5a7a;--rdbg:#3a0f1c;--gn:#3dffb0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="alt"]{--bg:#0a0514;--card:#140a24;--tx:#f0e0ff;--mu:#a98cc9;--bd:#4a2a7a;--ac:#c77dff;--acbg:#2a1245;--gn:#7dffcf}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Noto Sans Thai","Sarabun",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(var(--ac) 1px,transparent 1px),linear-gradient(90deg,var(--ac) 1px,transparent 1px);background-size:34px 34px}
 main{max-width:640px;margin:0 auto;padding:12px}
-h2{font-size:16px;font-weight:500;margin:0 0 10px}
-.card{background:var(--card);border:.5px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.hd{font:500 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--ac);margin:2px 0 10px;text-shadow:0 0 8px var(--ac)}.hd span{float:right;color:var(--gn);font-size:11px;letter-spacing:.1em}
+h2{font-size:15px;font-weight:500;margin:0 0 10px;letter-spacing:.04em;color:var(--ac)}h2::before{content:"▸ "}
+.card{background:var(--card);border:1px solid var(--bd);border-top:2px solid var(--ac);border-radius:4px;padding:14px;margin-bottom:12px;box-shadow:0 0 16px color-mix(in srgb,var(--ac) 14%,transparent),inset 0 0 24px color-mix(in srgb,var(--ac) 6%,transparent)}
 .tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1}
-button,input,select{font:inherit;color:var(--tx);background:var(--card);border:.5px solid var(--bd);border-radius:8px;padding:8px 10px;min-height:38px}
-button{cursor:pointer}button.p{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:500}button.on{background:var(--acbg);border-color:var(--ac);color:var(--ac)}button.d{color:var(--rd)}button.s{min-height:30px;padding:2px 8px;font-size:13px}
-label{display:block;font-size:12px;color:var(--mu);margin-bottom:2px}
+button,input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:8px 10px;min-height:38px}
+button{cursor:pointer;transition:box-shadow .15s,border-color .15s}button:hover{border-color:var(--ac);box-shadow:0 0 10px color-mix(in srgb,var(--ac) 45%,transparent)}
+input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 10px color-mix(in srgb,var(--ac) 45%,transparent)}
+button.p{background:var(--ac);color:#001018;border-color:var(--ac);font-weight:500;box-shadow:0 0 12px color-mix(in srgb,var(--ac) 50%,transparent)}button.on{background:var(--acbg);border-color:var(--ac);color:var(--ac);box-shadow:0 0 10px color-mix(in srgb,var(--ac) 40%,transparent)}button.d{color:var(--rd)}button.s{min-height:30px;padding:2px 8px;font-size:13px}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:2px;letter-spacing:.03em}
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.g>div{min-width:0}.g input,.g select{width:100%}
-.big{font-size:30px;font-weight:500;font-variant-numeric:tabular-nums}.mu{color:var(--mu);font-size:13px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:.5px solid var(--bd)}.row:first-child{border-top:0}
+.big{font:500 36px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--ac);text-shadow:0 0 14px var(--ac);font-variant-numeric:tabular-nums}.mu{color:var(--mu);font-size:13px}
+.pulse{color:var(--gn);animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.45}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd)}.row:first-child{border-top:0}
 .inc{color:var(--gn)}.exp{color:var(--rd)}
-.m{background:var(--bg);border-radius:8px;padding:10px}.m b{display:block;font-size:18px;font-weight:500}
-.bar{height:8px;border-radius:4px;background:var(--rd);opacity:.75}.thumbs img{width:44px;height:44px;object-fit:cover;border-radius:6px;margin:4px 4px 0 0;cursor:pointer}
-.hide{display:none}details summary{cursor:pointer;font-weight:500}#viewer{text-align:center}#viewer img{max-width:100%;border-radius:8px}
+.m{background:var(--acbg);border-left:2px solid var(--ac);border-radius:2px;padding:10px}.m b{display:block;font:500 18px ui-monospace,Menlo,Consolas,monospace}
+.bar{height:6px;border-radius:1px;background:var(--rd);box-shadow:0 0 8px var(--rd)}.thumbs img{width:44px;height:44px;object-fit:cover;border-radius:3px;border:1px solid var(--bd);margin:4px 4px 0 0;cursor:pointer}
+.hide{display:none}details summary{cursor:pointer;font-weight:500;color:var(--ac)}#viewer{text-align:center}#viewer img{max-width:100%;border-radius:4px}
 </style></head><body><main>
+<div class="hd">◢ TIME·LEDGER<span>● SYS ONLINE</span></div>
 <div class="tabs"><button id="t1" class="on">ลงเวลางาน</button><button id="t2">บัญชี</button></div>
-<div class="g"><div><label>เดือน</label><input type="month" id="mon"></div><div><label>&nbsp;</label><button id="theme" style="width:100%">สลับโหมดสว่าง/มืด</button></div></div>
+<div class="g"><div><label>เดือน</label><input type="month" id="mon"></div><div><label>&nbsp;</label><button id="theme" style="width:100%">สลับสีธีม</button></div></div>
 
 <section id="p1">
 <div class="card" style="text-align:center">
 <div class="mu" id="st">ยังไม่ได้เข้างาน</div><div class="big" id="clk">00:00:00</div>
 <div class="mu" id="live" style="margin-bottom:10px"></div>
-<button class="p" id="go" style="width:100%;min-height:46px">เข้างาน</button></div>
+<div style="display:flex;gap:8px"><button class="p" id="go" style="flex:1;min-height:46px">เข้างาน</button><button id="brk" class="hide" style="flex:1;min-height:46px">เริ่มพัก</button></div></div>
 
 <div class="card"><h2>สรุปเดือนนี้</h2>
 <div class="g"><div class="m"><span class="mu">ชั่วโมงสุทธิ</span><b id="sH">0</b></div><div class="m"><span class="mu">ชั่วโมง OT</span><b id="sO">0</b></div><div class="m"><span class="mu">ค่าแรงรวม</span><b id="sP">฿0</b></div><div class="m"><span class="mu">วันที่ทำงาน</span><b id="sD">0</b></div></div>
@@ -39,14 +44,14 @@ label{display:block;font-size:12px;color:var(--mu);margin-bottom:2px}
 <div class="card"><h2>บันทึกเวลา</h2><div id="logs"></div></div>
 
 <div class="card"><details><summary>เพิ่มเวลาย้อนหลัง</summary><div style="margin-top:10px">
-<div class="g"><div><label>วันที่</label><input type="date" id="bD"></div><div></div><div><label>เวลาเข้า</label><input type="time" id="bI" value="08:00"></div><div><label>เวลาออก</label><input type="time" id="bO" value="17:00"></div></div>
+<div class="g"><div><label>วันที่</label><input type="date" id="bD"></div><div></div><div><label>เวลาเข้า</label><input type="time" id="bI" value="08:00"></div><div><label>เวลาออก</label><input type="time" id="bO" value="17:00"></div><div><label>พักรวม (นาที)</label><input type="number" id="bK" min="0" step="1" placeholder="ว่าง = ค่าเริ่มต้น"></div></div>
 <button class="p" id="bAdd" style="width:100%">เพิ่มเวลา</button><div class="mu" id="bMsg" style="margin-top:6px"></div></div></details></div>
 
 <div class="card"><details><summary>ตั้งค่าค่าแรง</summary><div style="margin-top:10px">
 <div class="g"><div><label>รูปแบบค่าแรง</label><select id="wT"><option value="h">รายชั่วโมง</option><option value="d">รายวัน</option></select></div><div><label id="wRL">ค่าแรง (บาท/ชั่วโมง)</label><input type="number" id="wR" min="0" step="any"></div>
 <div><label>ชั่วโมงทำงานปกติ/วัน</label><input type="number" id="wN" min="1" step="any"></div><div><label>อัตรา OT (เท่า)</label><input type="number" id="wOT" min="1" step="any"></div>
-<div><label>เวลาพักที่หัก/วัน (ชม.)</label><input type="number" id="wB" min="0" step="any"></div></div>
-<div class="mu">หักเวลาพักเมื่อทำงานเกิน 5 ชม. · OT = ชั่วโมงที่เกินเวลาปกติของวันนั้น · ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้</div></div></details></div>
+<div><label>เวลาพักเริ่มต้น/วัน (ชม.)</label><input type="number" id="wB" min="0" step="any"></div></div>
+<div class="mu">ถ้ากดปุ่ม "เริ่มพัก" ระบบหักตามเวลาพักจริง (พักได้หลายช่วง) ถ้าไม่กดเลยจะหักเวลาพักเริ่มต้นเมื่อทำงานเกิน 5 ชม. · OT = ชั่วโมงที่เกินเวลาปกติของวันนั้น · ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้</div></div></details></div>
 </section>
 
 <section id="p2" class="hide">
@@ -84,6 +89,8 @@ const KEY='tl_v1';
 let S={cfg:{type:'h',rate:60,norm:8,ot:1.5,brk:1},init:0,logs:[],tx:[],cats:['อาหาร','เดินทาง','ของใช้','ค่าที่พัก','อื่นๆ'],run:null};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 let storeOK=true;
+if(typeof S.run==='number')S.run={start:S.run,br:[]};
+try{if(localStorage.getItem('tl_theme')==='alt')document.documentElement.dataset.theme='alt'}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(storeOK){storeOK=false;alert('พื้นที่เก็บข้อมูลเต็ม ลบรูปหรือรายการเก่าบางส่วนก่อน')}}}
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -93,23 +100,24 @@ const f1=n=>(Math.round(n*100)/100).toString();
 const now=new Date();$('mon').value=ymd(now).slice(0,7);$('bD').value=ymd(now);$('xD').value=ymd(now);
 const mon=()=>$('mon').value;
 
-function calc(l){const c=S.cfg;let w=(l.end-l.start)/36e5;let net=w>5?w-c.brk:w;net=Math.max(0,net);
+function calc(l){const c=S.cfg;let w=(l.end-l.start)/36e5;const bs=(l.br||[]).reduce((a,b)=>a+((b.e||l.end)-b.s),0)/36e5+(l.bm||0)/60;const has=(l.br&&l.br.length)||l.bm!=null;let net=has?w-bs:(w>5?w-c.brk:w);net=Math.max(0,net);
 const hr=c.type==='d'?c.rate/c.norm:c.rate;const n=Math.min(net,c.norm),o=Math.max(0,net-c.norm);
-return{net,ot:o,pay:hr*n+hr*o*c.ot}}
+return{net,ot:o,pay:hr*n+hr*o*c.ot,bs:has?bs:(w>5?c.brk:0)}}
 
 function show(p){$('p1').classList.toggle('hide',p!==1);$('p2').classList.toggle('hide',p!==2);$('t1').classList.toggle('on',p===1);$('t2').classList.toggle('on',p===2)}
 $('t1').onclick=()=>show(1);$('t2').onclick=()=>show(2);
-$('theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
+$('theme').onclick=()=>{const r=document.documentElement;const a=r.dataset.theme==='alt'?'':'alt';if(a)r.dataset.theme=a;else delete r.dataset.theme;try{localStorage.setItem('tl_theme',a)}catch(e){}};
 $('mon').onchange=render;
 
-$('go').onclick=()=>{if(S.run){const s=S.run;S.run=null;S.logs.push({id:Date.now(),start:s,end:Date.now()})}else S.run=Date.now();save();render()};
+$('go').onclick=()=>{if(S.run){const r=S.run,n=Date.now();const br=r.br.map(b=>b.e?b:{s:b.s,e:n});S.run=null;S.logs.push({id:n,start:r.start,end:n,br})}else S.run={start:Date.now(),br:[]};save();render()};
+$('brk').onclick=()=>{const r=S.run;if(!r)return;const o=r.br.find(b=>!b.e);if(o)o.e=Date.now();else r.br.push({s:Date.now()});save();render()};
 setInterval(tick,1000);
-function tick(){if(!S.run){$('clk').textContent='00:00:00';return}const s=Math.floor((Date.now()-S.run)/1000);$('clk').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
-const l=calc({start:S.run,end:Date.now()});$('live').textContent='ประมาณการวันนี้ ฿'+fmt(l.pay)+' · OT '+f1(l.ot)+' ชม.'}
+function tick(){if(!S.run){$('clk').textContent='00:00:00';return}const r=S.run,n=Date.now();const bm=r.br.reduce((a,b)=>a+((b.e||n)-b.s),0);const s=Math.max(0,Math.floor((n-r.start-bm)/1000));$('clk').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
+const l=calc({start:r.start,end:n,br:r.br});$('live').textContent=(r.br.some(b=>!b.e)?'กำลังพัก · ':'')+'ประมาณการวันนี้ ฿'+fmt(l.pay)+' · OT '+f1(l.ot)+' ชม.'}
 
 $('bAdd').onclick=()=>{const d=$('bD').value,i=$('bI').value,o=$('bO').value;if(!d||!i||!o){$('bMsg').textContent='กรอกวันที่และเวลาให้ครบ';return}
 const st=new Date(d+'T'+i).getTime();let en=new Date(d+'T'+o).getTime();if(en<=st)en+=864e5;
-S.logs.push({id:Date.now(),start:st,end:en});save();$('bMsg').textContent='เพิ่มแล้ว';render()};
+const bk=$('bK').value;S.logs.push({id:Date.now(),start:st,end:en,bm:bk===''?null:Math.max(0,parseFloat(bk)||0)});save();$('bMsg').textContent='เพิ่มแล้ว';render()};
 
 const cfgMap={wT:'type',wR:'rate',wN:'norm',wOT:'ot',wB:'brk'};
 for(const k in cfgMap){const el=$(k);el.value=S.cfg[cfgMap[k]];el.onchange=()=>{let v=el.value;if(k!=='wT'){v=parseFloat(v);if(!(v>=0))v=S.cfg[cfgMap[k]]}S.cfg[cfgMap[k]]=v;if(k==='wN'&&!(v>0))S.cfg.norm=8;save();render()}}
@@ -135,10 +143,10 @@ $('bigX').onclick=()=>$('big').classList.add('hide');
 
 function render(){
 catOpts();const c=S.cfg;$('wRL').textContent=c.type==='d'?'ค่าแรง (บาท/วัน)':'ค่าแรง (บาท/ชั่วโมง)';
-$('st').textContent=S.run?'เข้างานเมื่อ '+hm(S.run):'ยังไม่ได้เข้างาน';$('go').textContent=S.run?'ออกงาน':'เข้างาน';$('go').className=S.run?'':'p';$('live').textContent=S.run?$('live').textContent:'';tick();
+const ob=S.run&&S.run.br.some(b=>!b.e);$('st').textContent=S.run?(ob?'กำลังพัก':'กำลังทำงาน')+' · เข้างาน '+hm(S.run.start)+' · พักแล้ว '+S.run.br.length+' ช่วง':'ยังไม่ได้เข้างาน';$('st').className='mu'+(S.run?' pulse':'');$('go').textContent=S.run?'ออกงาน':'เข้างาน';$('go').className=S.run?'':'p';$('brk').classList.toggle('hide',!S.run);$('brk').textContent=ob?'กลับมาทำงาน':'เริ่มพัก';$('live').textContent=S.run?$('live').textContent:'';tick();
 const ls=monthLogs();let H=0,O=0,P=0;const days=new Set();
 $('logs').innerHTML=ls.length?ls.map(l=>{const k=calc(l);H+=k.net;O+=k.ot;P+=k.pay;days.add(ymd(new Date(l.start)));
-return '<div class="row"><div><b>'+ymd(new Date(l.start)).split('-').reverse().join('/')+'</b> '+hm(l.start)+'–'+hm(l.end)+'<div class="mu">'+f1(k.net)+' ชม.'+(k.ot>0?' · OT '+f1(k.ot):'')+' · ฿'+fmt(k.pay)+'</div></div><button class="s d" data-dl="'+l.id+'">ลบ</button></div>'}).join(''):'<div class="mu">ยังไม่มีบันทึกในเดือนนี้</div>';
+return '<div class="row"><div><b>'+ymd(new Date(l.start)).split('-').reverse().join('/')+'</b> '+hm(l.start)+'–'+hm(l.end)+'<div class="mu">'+f1(k.net)+' ชม.'+(k.bs>0?' · พัก '+Math.round(k.bs*60)+' นาที':'')+(k.ot>0?' · OT '+f1(k.ot):'')+' · ฿'+fmt(k.pay)+'</div>'+(l.br&&l.br.length?'<div class="mu">พัก: '+l.br.map(b=>hm(b.s)+'–'+hm(b.e)).join(', ')+'</div>':'')+'</div><button class="s d" data-dl="'+l.id+'">ลบ</button></div>'}).join(''):'<div class="mu">ยังไม่มีบันทึกในเดือนนี้</div>';
 $('sH').textContent=f1(H);$('sO').textContent=f1(O);$('sP').textContent='฿'+fmt(P);$('sD').textContent=days.size;
 document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{if(b.dataset.c){S.logs=S.logs.filter(l=>l.id!=b.dataset.dl);save();render()}else{b.dataset.c=1;b.textContent='ยืนยันลบ'}});
 
