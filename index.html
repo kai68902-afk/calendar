@@ -38,12 +38,12 @@ label{display:block;font-size:14px;color:var(--mu);margin-bottom:2px}
 .hide{display:none}details summary{cursor:pointer;color:var(--ac);padding:6px 0}#viewer{text-align:center}#viewer img{max-width:100%;border-radius:10px}
 .sum{background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--ac) 16%,transparent),transparent 75%),color-mix(in srgb,var(--ac) 8%,var(--card));border-radius:18px;padding:22px 18px;margin-bottom:14px;text-align:center}
 .sumv{font:500 clamp(34px,11vw,56px)/1.15 var(--fd);color:var(--ac);text-shadow:0 0 18px color-mix(in srgb,var(--ac) 55%,transparent);margin:4px 0;font-variant-numeric:tabular-nums}.sumline{font-size:15px;margin-top:4px}
-#mdl,#addm,#adjm{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#mdl.hide,#addm.hide,#adjm.hide{display:none}
+#mdl,#addm,#adjm,#logm{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#mdl.hide,#addm.hide,#adjm.hide,#logm.hide{display:none}
 .sheet{width:min(440px,100%);background:var(--card);border-radius:22px;padding:24px 22px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 36px color-mix(in srgb,var(--ac) 20%,transparent);animation:up .22s ease-out}.sheet p{font-size:17px;margin:0 0 20px}.acts{display:flex;gap:10px}.acts button{flex:1}
 @keyframes up{from{transform:translateY(28px);opacity:0}}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);opacity:0;pointer-events:none;z-index:40;max-width:88vw;text-align:center;padding:11px 20px;border-radius:999px;font-size:14px;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--tx);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 45%,transparent),0 8px 24px rgba(0,0,0,.4);transition:opacity .25s,transform .25s}#toast.on{opacity:1;transform:translate(-50%,0)}
 .seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--bg) 55%,transparent);margin-bottom:10px}
-.seg button{min-height:30px;padding:2px 14px;font-size:14px;background:transparent;color:var(--mu);box-shadow:none}.seg button.on{background:var(--ac);color:#001018;font-weight:500}
+.seg button{min-height:30px;padding:2px 10px;font-size:14px;background:transparent;color:var(--mu);box-shadow:none}.seg button.on{background:var(--ac);color:#001018;font-weight:500}
 .dy summary{display:flex;align-items:center;gap:10px;list-style:none;padding:13px 12px;margin-bottom:6px;border-radius:10px;cursor:pointer;color:var(--tx)}.dy summary::-webkit-details-marker{display:none}
 .dd{min-width:64px;font-weight:500}.dh{flex:1;color:var(--mu);font-size:14px}.dp{font:500 17px var(--fd);color:var(--gn)}.dx{padding:0 6px 10px}
 .sheet.tall{max-height:88vh;overflow-y:auto}.sh{display:flex;align-items:center;gap:10px;margin-bottom:14px}
@@ -85,7 +85,7 @@ button:active{transform:scale(.95)}
 .stm table{width:100%;border-collapse:collapse;margin-bottom:12px}.stm td{padding:6px 2px}.stm td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stm tr.hd2 td{border-bottom:1px solid #333;font-weight:700;font-size:13px}.stm tr.tot td{border-top:1px solid #333;font-weight:700;padding-top:6px}.stm tr.net td{border-top:1px solid #333;border-bottom:3px double #333;font-weight:700;padding:6px 2px}
 .stm .stf{font-size:12px;color:#666;text-align:center;margin-top:8px}
-@media print{body *{visibility:hidden!important}#pstm,#pstm *{visibility:visible!important}#pstm{position:absolute;left:0;top:0;width:100%}#prn,#pstm h2,.stctl{display:none!important}body::before,body::after{display:none!important}.stm{box-shadow:none}}
+@media print{body *{visibility:hidden!important}#pstm,#pstm *{visibility:visible!important}#pstm{position:absolute;left:0;top:0;width:100%}#prn,#pstm h2,.stctl,#stImg{display:none!important}body::before,body::after{display:none!important}.stm{box-shadow:none}}
 :root[data-theme="race"]{--bg:#0b0b0d;--card:#18181c;--tx:#f5f5f5;--mu:#b9bcc4;--bd:#3a3a42;--in:#1f1f25;--ac:#ff3b30;--acbg:#3a0f10;--rd:#ffb020;--gn:#3dffa0;--fd:Impact,'Arial Black','Roboto Condensed',sans-serif;--ic:'🏎 ';--st:'GREEN FLAG';--h2i:'▶ '}
 :root[data-theme="race"] body::before{background:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px),radial-gradient(60% 40% at 12% 0%,rgba(255,59,48,.24),transparent),radial-gradient(55% 40% at 100% 100%,rgba(255,176,32,.13),transparent)}
 :root[data-theme="race"] .hd{position:relative;padding-bottom:16px}:root[data-theme="race"] .hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-conic-gradient(#f5f5f5 0 25%,#111 0 50%) 0 0/10px 10px;opacity:.8}
@@ -120,6 +120,12 @@ button:active{transform:scale(.95)}
 @keyframes fi-gold{from{opacity:0;transform:scale(.95)}}@keyframes fi-pir{from{opacity:0;transform:rotate(-1.2deg) translateY(12px)}}@keyframes fi-mer{from{opacity:0;transform:translateY(18px) scale(.98)}}
 :root[data-theme="bit"] :is(#p1,#p2,#p3){animation:fi-bit .4s steps(5) both}:root[data-theme="race"] :is(#p1,#p2,#p3){animation:fi-race .35s ease-out}:root[data-theme="jp"] :is(#p1,#p2,#p3){animation:fi-jp .4s ease-out}
 :root[data-theme="gold"] :is(#p1,#p2,#p3){animation:fi-gold .35s ease-out}:root[data-theme="pirate"] :is(#p1,#p2,#p3){animation:fi-pir .4s ease-out}:root[data-theme="mermaid"] :is(#p1,#p2,#p3){animation:fi-mer .45s ease-out}
+.cr{display:flex;gap:12px;justify-content:center;margin:2px 0 12px}.cr label{flex:1;max-width:170px;text-align:left}.chart.cl span{white-space:nowrap}
+.pb{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ac) 18%,transparent);margin:8px auto 4px;max-width:300px;overflow:hidden}.pb i{display:block;height:100%;width:0;border-radius:99px;background:var(--ac);box-shadow:0 0 10px var(--ac);transition:width .8s}.pb.ot i{background:var(--rd);box-shadow:0 0 12px var(--rd);animation:pl 1s infinite}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}.bd{text-align:center;padding:10px 4px;border-radius:12px;background:color-mix(in srgb,var(--ac) 12%,var(--card));cursor:pointer;font-size:13px;line-height:1.3}.bd b{display:block;font-size:26px;line-height:1.4}.bd.lk{filter:grayscale(1);opacity:.35}.bd:not(.lk){box-shadow:0 0 12px color-mix(in srgb,var(--ac) 35%,transparent)}
+.fl{position:fixed;z-index:60;pointer-events:none;font:700 22px var(--fd);color:var(--gn);text-shadow:0 0 10px var(--gn);animation:fl 1.3s ease-out forwards}.fl.n{color:var(--rd);text-shadow:0 0 10px var(--rd)}@keyframes fl{from{transform:translate(-50%,0) scale(.7);opacity:0}15%{opacity:1}to{transform:translate(-50%,-90px) scale(1.15);opacity:0}}
+.sum{transition:transform .35s ease}@keyframes sl-r{from{opacity:0;transform:translateX(44px)}}@keyframes sl-l{from{opacity:0;transform:translateX(-44px)}}
+.xi{position:relative;display:inline-block;margin:6px 8px 0 0}.xi img{width:52px;height:52px;object-fit:cover;border-radius:8px;display:block}.xi button{position:absolute;top:-7px;right:-7px;min-height:22px;width:22px;padding:0;border-radius:50%;font-size:15px;line-height:1;background:var(--rd);color:#fff;box-shadow:none}
 ::placeholder{color:var(--mu);opacity:.6}
 </style></head><body><canvas id="fx" aria-hidden="true"></canvas>
 <main>
@@ -130,11 +136,11 @@ button:active{transform:scale(.95)}
 <section id="p1">
 <div class="card" style="text-align:center">
 <div class="mu" id="st">ยังไม่ได้เข้างาน</div><div class="big" id="clk">00:00:00</div>
-<div class="mu" id="live" style="margin-bottom:10px"></div>
+<div class="mu" id="live"></div><div class="pb hide" id="pb"><i id="pbi"></i></div><div class="mu" id="pbt" style="margin-bottom:6px"></div><div class="mu" id="streak" style="margin-bottom:12px"></div>
 <div style="display:flex;gap:8px"><button class="p" id="go" style="flex:1;min-height:46px">เข้างาน</button><button id="brk" class="hide" style="flex:1;min-height:46px">เริ่มพัก</button></div></div>
 
 <div class="card"><h2>สรุปข้อมูล</h2>
-<div class="sum"><div class="seg"><button data-p="d">วัน</button><button data-p="w">สัปดาห์</button><button data-p="m">เดือน</button></div><div class="mu" id="sL">ค่าแรงเดือนนี้</div><div class="sumv" id="sP">฿0</div><div class="sumline"><span id="sH">0</span> ชม. · OT <span id="sO">0</span> ชม. · <span id="sD">0</span> วัน</div><div id="goal" style="margin-top:16px"></div></div>
+<div class="sum"><div class="seg"><button data-p="d">วัน</button><button data-p="w">สัปดาห์</button><button data-p="m">เดือน</button><button data-p="c">กำหนดเอง</button></div><div class="cr hide"><label>จากวันที่<input type="date" class="cfi"></label><label>ถึงวันที่<input type="date" class="cti"></label></div><div class="mu" id="sL">ค่าแรงเดือนนี้</div><div class="sumv" id="sP">฿0</div><div class="sumline"><span id="sH">0</span> ชม. · OT <span id="sO">0</span> ชม. · <span id="sD">0</span> วัน</div><div id="goal" style="margin-top:16px"></div></div>
 <button id="toLedger" style="width:100%">บันทึกค่าแรงเดือนนี้เป็นรายรับ</button></div>
 
 <div class="card"><h2>กราฟรายได้ต่อวัน</h2><div id="chart"></div></div>
@@ -150,8 +156,9 @@ button:active{transform:scale(.95)}
 </section>
 <section id="p3" class="hide">
 <div class="card"><h2>สรุปข้อมูล</h2>
-<div class="sum"><div class="seg"><button data-p="d">วัน</button><button data-p="w">สัปดาห์</button><button data-p="m">เดือน</button></div><div class="mu" id="rL">รายรับ − รายจ่าย</div><div class="sumv" id="rN">฿0</div><div class="sumline">ค่าแรง <span id="rW">฿0</span> · รายรับ <span class="inc" id="rI">฿0</span> · รายจ่าย <span class="exp" id="rE">฿0</span></div></div></div>
-<div class="card" id="pstm"><h2>งบสรุปรายรับ–รายจ่าย</h2><div class="g stctl"><div><label>วันที่</label><input type="date" id="stD"></div><div style="display:flex;gap:8px;align-items:flex-end;padding-bottom:4px"><button class="s" id="stP">‹ ก่อนหน้า</button><button class="s" id="stN">ถัดไป ›</button></div></div><div id="stmt" class="stm"></div><button id="prn" style="width:100%;margin-top:12px">พิมพ์ / บันทึกเป็น PDF</button></div>
+<div class="sum"><div class="seg"><button data-p="d">วัน</button><button data-p="w">สัปดาห์</button><button data-p="m">เดือน</button><button data-p="c">กำหนดเอง</button></div><div class="cr hide"><label>จากวันที่<input type="date" class="cfi"></label><label>ถึงวันที่<input type="date" class="cti"></label></div><div class="mu" id="rL">รายรับ − รายจ่าย</div><div class="sumv" id="rN">฿0</div><div class="sumline">ค่าแรง <span id="rW">฿0</span> · รายรับ <span class="inc" id="rI">฿0</span> · รายจ่าย <span class="exp" id="rE">฿0</span></div></div></div>
+<div class="card" id="pstm"><h2>งบสรุปรายรับ–รายจ่าย</h2><div class="g stctl"><div><label>วันที่</label><input type="date" id="stD"></div><div style="display:flex;gap:8px;align-items:flex-end;padding-bottom:4px"><button class="s" id="stP">‹ ก่อนหน้า</button><button class="s" id="stN">ถัดไป ›</button></div></div><div id="stmt" class="stm"></div><div class="g stctl" style="margin-top:12px"><button class="p" id="stCopy">คัดลอกเป็นรูป</button><button id="stShare">แชร์ / บันทึกรูป</button></div><button id="prn" style="width:100%">พิมพ์ / บันทึกเป็น PDF</button><div id="stImg" style="margin-top:10px;text-align:center"></div></div>
+<div class="card"><h2>เหรียญรางวัล</h2><div id="bdg" class="bdg"></div></div>
 <div class="card"><h2>ธีม</h2><div id="thc" class="chips"></div></div>
 <div class="card"><h2>เสียง</h2><div class="chips"><button class="s" id="snd"></button></div><div class="mu" style="margin-top:8px">เสียงเปลี่ยนไปตามธีม และสั่นเบาๆ บนมือถือที่รองรับ</div></div>
 <div class="card"><h2>แจ้งเตือน</h2><div class="chips"><button class="s" id="rem"></button></div>
@@ -172,7 +179,7 @@ button:active{transform:scale(.95)}
 
 <div class="card"><h2>ส่งออกรูปสรุป</h2>
 <div class="g"><div><label>ตั้งแต่</label><input type="date" id="eF"></div><div><label>ถึง</label><input type="date" id="eT"></div></div>
-<button class="p" id="eX" style="width:100%">ส่งออก Excel พร้อมรูปบิล/สลิป</button><button id="eGo" style="width:100%;margin-top:10px">สร้างรูปสรุป (ภาพ)</button><div id="viewer" style="margin-top:10px"></div>
+<button class="p" id="eX" style="width:100%">ส่งออก Excel (รายวัน + รายการ + รูปบิล/สลิป)</button><button id="eGo" style="width:100%;margin-top:10px">สร้างรูปสรุป (ภาพ)</button><div id="viewer" style="margin-top:10px"></div>
 <div class="mu" style="margin-top:6px">กดค้างที่รูป (หรือคลิกขวา) เพื่อบันทึก · รูปบิล/สลิปเก็บไว้ในเครื่องนี้เท่านั้น</div></div>
 <div class="card"><h2>สำรอง / นำเข้าข้อมูล</h2>
 <div class="g"><div><button id="bkE" style="width:100%">สำรองข้อมูล (ไฟล์ JSON)</button></div><div><label>นำเข้าไฟล์สำรอง</label><input type="file" id="bkI" accept="application/json"></div></div>
@@ -180,10 +187,10 @@ button:active{transform:scale(.95)}
 </section>
 <div id="big" class="card hide" style="text-align:center"><img id="bigImg" style="max-width:100%;border-radius:8px"><br><button id="bigX" style="margin-top:8px">ปิดรูป</button></div>
 </main>
-<div id="addm" class="hide"><div class="sheet tall"><div class="sh"><h2 style="margin:0;flex:1">เพิ่มรายการ</h2><button id="addX" class="s">ปิด</button></div>
+<div id="addm" class="hide"><div class="sheet tall"><div class="sh"><h2 id="xTitle" style="margin:0;flex:1">เพิ่มรายการ</h2><button id="addX" class="s">ปิด</button></div>
 <div class="g"><div><label>ชนิด</label><select id="xT"><option value="e">รายจ่าย</option><option value="i">รายรับ</option></select></div><div><label>ประเภท</label><select id="xC"></select></div>
 <div><label>จำนวนเงิน (บาท)</label><input type="number" id="xA" min="0" step="any" inputmode="decimal"></div><div><label>วันที่</label><input type="date" id="xD"></div></div>
-<label>รายละเอียด</label><input id="xN" style="width:100%;margin-bottom:8px">
+<label>รายละเอียด</label><input id="xN" style="width:100%;margin-bottom:8px"><div id="xImgs" style="margin-bottom:10px"></div>
 <div class="g"><div><label>รูปบิล (หลายรูปได้)</label><input type="file" id="xB" accept="image/*" multiple></div><div><label>รูปสลิป (หลายรูปได้)</label><input type="file" id="xS" accept="image/*" multiple></div></div>
 <button class="p" id="xAdd" style="width:100%">เพิ่มรายการ</button><div class="mu" id="xMsg" style="margin-top:6px"></div></div></div>
 <button id="fab" class="p hide" aria-label="เพิ่มรายการ">+</button>
@@ -192,6 +199,12 @@ button:active{transform:scale(.95)}
 <div><label>บวก/หัก เพิ่ม (บาท)</label><input type="number" id="aA" step="any" placeholder="0"></div><div><label>หมายเหตุ</label><input id="aN" placeholder="เช่น วันหยุดนักขัตฤกษ์"></div></div>
 <div class="mu" style="margin-bottom:14px">ตัวอย่าง: คูณ 2 = ค่าแรงวันนั้นสองเท่า · ใส่ −200 เพื่อหักเงิน · ใช้กับวันที่มีบันทึกเวลา</div>
 <div class="acts"><button class="d" id="aDel">ลบการปรับ</button><button class="p" id="aSave">บันทึก</button></div></div></div>
+<div id="logm" class="hide"><div class="sheet tall"><div class="sh"><h2 style="margin:0;flex:1">แก้ไขบันทึกเวลา</h2><button id="logX" class="s">ปิด</button></div>
+<div class="g"><div><label>วันที่เข้างาน</label><input type="date" id="lD"></div><div></div>
+<div><label>เวลาเข้า</label><input type="time" id="lI"></div><div><label>เวลาออก</label><input type="time" id="lO"></div>
+<div><label>พักรวม (นาที)</label><input type="number" id="lK" min="0" step="1" placeholder="ว่าง = ค่าเริ่มต้น"></div><div></div></div>
+<div class="mu" style="margin-bottom:14px">ถ้าออกงานข้ามเที่ยงคืน ให้ใส่เวลาออกน้อยกว่าเวลาเข้า ระบบจะนับเป็นวันถัดไป</div>
+<div class="acts"><button id="lCancel">ยกเลิก</button><button class="p" id="lSave">บันทึก</button></div></div></div>
 <div id="mdl" class="hide"><div class="sheet"><p id="mT"></p><div class="acts"><button id="mN">ยกเลิก</button><button class="p" id="mY">ยืนยัน</button></div></div></div><div id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -218,16 +231,16 @@ function calc(l){const c=S.cfg;let w=(l.end-l.start)/36e5;const bs=(l.br||[]).re
 const hr=c.type==='d'?c.rate/c.norm:c.rate;const n=Math.min(net,c.norm),o=Math.max(0,net-c.norm);
 return{net,ot:o,pay:hr*n+hr*o*c.ot,bs:has?bs:(w>5?c.brk:0)}}
 
-function show(p){[1,2,3].forEach(i=>{$('p'+i).classList.toggle('hide',p!==i);$('t'+i).classList.toggle('on',p===i)});$('fab').classList.toggle('hide',p!==2);window.scrollTo(0,0)}
+let PG=1;function show(p,dir){PG=p;[1,2,3].forEach(i=>{$('p'+i).classList.toggle('hide',p!==i);$('t'+i).classList.toggle('on',p===i)});$('fab').classList.toggle('hide',p!==2);window.scrollTo(0,0);if(dir){const el=$('p'+p);el.style.animation='none';void el.offsetWidth;el.style.animation='sl-'+dir+' .3s ease-out';if(el.addEventListener)el.addEventListener('animationend',()=>{el.style.animation=''},{once:true})}}
 [1,2,3].forEach(i=>$('t'+i).onclick=()=>show(i));
 $('theme').onclick=()=>{const i=THEMES.findIndex(x=>x.k===(document.documentElement.dataset.theme||''));setTheme(THEMES[(i+1)%THEMES.length].k)};
 $('mon').onchange=render;
 
-$('go').onclick=()=>{if(S.run){const r=S.run,n=Date.now();const br=r.br.map(b=>b.e?b:{s:b.s,e:n});S.run=null;S.logs.push({id:n,start:r.start,end:n,br})}else S.run={start:Date.now(),br:[]};save();render();{const m=TM[document.documentElement.dataset.theme||'']||TM[''];toast(S.run?m[0]+' · '+hm(S.run.start):m[1])}sfx(S.run?'start':'stop')};
+$('go').onclick=()=>{if(S.run){const r=S.run,n=Date.now();const br=r.br.map(b=>b.e?b:{s:b.s,e:n});S.run=null;S.logs.push({id:n,start:r.start,end:n,br})}else S.run={start:Date.now(),br:[]};save();render();{const m=TM[document.documentElement.dataset.theme||'']||TM[''];toast(S.run?m[0]+' · '+hm(S.run.start):m[1])}sfx(S.run?'start':'stop');if(!S.run){const l=S.logs[S.logs.length-1],rc=$('go').getBoundingClientRect();floatText('+฿'+fmt(calc(l).pay),rc.left+rc.width/2,rc.top)}};
 $('brk').onclick=()=>{const r=S.run;if(!r)return;const o=r.br.find(b=>!b.e);if(o)o.e=Date.now();else r.br.push({s:Date.now()});save();render();toast(o?'กลับมาทำงานแล้ว':'เริ่มพักแล้ว');sfx(o?'start':'stop')};
 setInterval(tick,1000);
-function tick(){if(!S.run){$('clk').textContent='00:00:00';return}const r=S.run,n=Date.now();const bm=r.br.reduce((a,b)=>a+((b.e||n)-b.s),0);const s=Math.max(0,Math.floor((n-r.start-bm)/1000));$('clk').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
-const l=calc({start:r.start,end:n,br:r.br});$('live').textContent=(r.br.some(b=>!b.e)?'กำลังพัก · ':'')+'ประมาณการวันนี้ ฿'+fmt(l.pay)+' · OT '+f1(l.ot)+' ชม.'}
+function tick(){if(!S.run){$('clk').textContent='00:00:00';$('pb').classList.add('hide');$('pbt').textContent='';return}const r=S.run,n=Date.now();const bm=r.br.reduce((a,b)=>a+((b.e||n)-b.s),0);const s=Math.max(0,Math.floor((n-r.start-bm)/1000));$('clk').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
+const l=calc({start:r.start,end:n,br:r.br});$('live').textContent=(r.br.some(b=>!b.e)?'กำลังพัก · ':'')+'ประมาณการวันนี้ ฿'+fmt(l.pay)+' · OT '+f1(l.ot)+' ชม.';PROG(l)}
 
 $('bAdd').onclick=()=>{const d=$('bD').value,i=$('bI').value,o=$('bO').value;if(!d||!i||!o){$('bMsg').textContent='กรอกวันที่และเวลาให้ครบ';return}
 const st=new Date(d+'T'+i).getTime();let en=new Date(d+'T'+o).getTime();if(en<=st)en+=864e5;
@@ -240,6 +253,7 @@ $('ini').value=S.init;$('ini').onchange=()=>{S.init=parseFloat($('ini').value)||
 function range(){const per=S.per||'m',t=new Date(),dm=d=>pad(d.getDate())+'/'+pad(d.getMonth()+1);
 if(per==='d'){const d=ymd(t);return{a:d,b:d,l:'วันนี้'}}
 if(per==='w'){const m=new Date(t.getFullYear(),t.getMonth(),t.getDate()-(t.getDay()+6)%7),e=new Date(m.getFullYear(),m.getMonth(),m.getDate()+6);return{a:ymd(m),b:ymd(e),l:'สัปดาห์นี้ ('+dm(m)+'–'+dm(e)+')'}}
+if(per==='c'){let a=S.cf||mon()+'-01',b=S.ct||ymd(t);if(a>b)[a,b]=[b,a];const q=x=>x.slice(8)+'/'+x.slice(5,7);return{a,b,l:'ช่วง '+q(a)+'–'+q(b)}}
 return{a:mon()+'-01',b:mon()+'-31',l:'เดือนนี้'}}
 function byDay(ls){const c=S.cfg,hr=c.type==='d'?c.rate/c.norm:c.rate,m={};ls.forEach(l=>{const d=ymd(new Date(l.start));(m[d]=m[d]||{d,logs:[],net:0,bs:0}).logs.push(l)});
 return Object.values(m).sort((a,b)=>b.d.localeCompare(a.d)).map(x=>{x.logs.sort((a,b)=>a.start-b.start);x.logs.forEach(l=>{const k=calc(l);x.net+=k.net;x.bs+=k.bs});const n=Math.min(x.net,c.norm);x.ot=Math.max(0,x.net-c.norm);const ad=S.adj[x.d];x.ad=ad;x.pay=(hr*n+hr*x.ot*c.ot)*(ad?ad.m:1)+(ad?ad.a:0);return x})}
@@ -255,23 +269,47 @@ function catOpts(){const c=S.cats.concat(['ค่าแรง']);$('xC').innerHT
 $('ncA').onclick=()=>{const v=$('nc').value.trim();if(v&&!S.cats.includes(v)&&v!=='ค่าแรง'){S.cats.push(v);$('nc').value='';save();render()}};
 function compress(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=800,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.6))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(file)})}
 $('xAdd').onclick=async()=>{const a=parseFloat($('xA').value);if(!(a>0)){$('xMsg').textContent='กรอกจำนวนเงินมากกว่า 0';return}
-const bf=[...$('xB').files],sf=[...$('xS').files];const imgs=[];let nb=0;for(const f of bf.concat(sf)){const d=await compress(f);if(d){imgs.push(d);if(bf.includes(f))nb++}}
-S.tx.push({id:Date.now(),type:$('xT').value,cat:$('xC').value,amt:a,note:$('xN').value.trim(),date:$('xD').value||ymd(new Date()),imgs,nb});
-$('xA').value='';$('xN').value='';$('xB').value='';$('xS').value='';$('xMsg').textContent='';toast('เพิ่มรายการแล้ว');sfx('save');$('addm').classList.add('hide');save();render(true)};
+const nbI=[],nsI=[];for(const f of [...$('xB').files]){const d=await compress(f);if(d)nbI.push(d)}for(const f of [...$('xS').files]){const d=await compress(f);if(d)nsI.push(d)}
+const bills=XE.bills.concat(nbI),slips=XE.slips.concat(nsI),data={type:$('xT').value,cat:$('xC').value,amt:a,note:$('xN').value.trim(),date:$('xD').value||ymd(new Date()),imgs:bills.concat(slips),nb:bills.length};
+const was=editId;let t;if(was){t=S.tx.find(x=>x.id===was);if(t)Object.assign(t,data)}else{t=Object.assign({id:Date.now()},data);S.tx.push(t)}
+$('xA').value='';$('xN').value='';$('xB').value='';$('xS').value='';$('xMsg').textContent='';editId=null;toast(was?'แก้ไขรายการแล้ว':'เพิ่มรายการแล้ว');sfx('save');$('addm').classList.add('hide');
+if(!was)floatText((t.type==='i'?'+':'−')+'฿'+fmt(t.amt),innerWidth-56,innerHeight-150,t.type!=='i');save();render(true)};
+let editId=null,XE={bills:[],slips:[]};
+function drawXImgs(){const g=(arr,k,lab)=>arr.length?'<div class="mu">'+lab+'</div>'+arr.map((d,i)=>'<span class="xi"><img src="'+d+'" alt=""><button type="button" data-xr="'+k+':'+i+'" aria-label="เอารูปออก">×</button></span>').join(''):'';
+$('xImgs').innerHTML=g(XE.bills,'b','รูปบิลเดิม')+g(XE.slips,'s','รูปสลิปเดิม')}
+$('xImgs').onclick=e=>{const b=e.target.closest&&e.target.closest('[data-xr]');if(!b)return;const q=b.dataset.xr.split(':');XE[q[0]==='b'?'bills':'slips'].splice(+q[1],1);drawXImgs()};
+function openTx(id){editId=id||null;const t=id?S.tx.find(x=>x.id===id):null;if(id&&!t){editId=null;return}
+$('xTitle').textContent=t?'แก้ไขรายการ':'เพิ่มรายการ';$('xAdd').textContent=t?'บันทึกการแก้ไข':'เพิ่มรายการ';$('xT').value=t?t.type:'e';catOpts();
+if(t&&!S.cats.concat(['ค่าแรง']).includes(t.cat))$('xC').innerHTML+='<option>'+esc(t.cat)+'</option>';if(t)$('xC').value=t.cat;
+$('xA').value=t?t.amt:'';$('xD').value=t?t.date:ymd(new Date());$('xN').value=t?(t.note||''):'';$('xB').value='';$('xS').value='';$('xMsg').textContent='';
+const im=t?(t.imgs||[]):[],nb=t?(t.nb==null?im.length:t.nb):0;XE={bills:im.slice(0,nb),slips:im.slice(nb)};drawXImgs();
+$('addm').classList.remove('hide');if(!t)setTimeout(()=>$('xA').focus(),60)}
+let editLog=null,editK='';
+function openLog(id){const l=S.logs.find(x=>x.id==id);if(!l)return;editLog=l.id;const bs=(l.br||[]).reduce((a,b)=>a+((b.e||l.end)-b.s),0)/6e4+(l.bm||0);
+editK=(l.br&&l.br.length)||l.bm!=null?String(Math.round(bs)):'';$('lD').value=ymd(new Date(l.start));$('lI').value=hm(l.start);$('lO').value=hm(l.end);$('lK').value=editK;$('logm').classList.remove('hide')}
+$('lSave').onclick=()=>{const l=S.logs.find(x=>x.id===editLog);if(!l)return;const d=$('lD').value,i=$('lI').value,o=$('lO').value;if(!d||!i||!o){toast('กรอกวันที่และเวลาให้ครบ');return}
+const st=new Date(d+'T'+i).getTime();let en=new Date(d+'T'+o).getTime();if(en<=st)en+=864e5;
+const same=d===ymd(new Date(l.start))&&i===hm(l.start)&&o===hm(l.end),k=$('lK').value;
+if(!same){l.start=st;l.end=en}
+if(!(l.br&&l.br.length&&k===editK&&same)){l.br=[];if(k==='')delete l.bm;else l.bm=Math.max(0,parseFloat(k)||0)}
+save();$('logm').classList.add('hide');render();sfx('save');toast('แก้ไขบันทึกเวลาแล้ว')};
+const closeLog=()=>$('logm').classList.add('hide');$('logX').onclick=closeLog;$('lCancel').onclick=closeLog;$('logm').onclick=e=>{if(e.target===$('logm'))closeLog()};
 ['q','fT'].forEach(i=>$(i).oninput=render);
 $('bigX').onclick=()=>$('big').classList.add('hide');
-$('fab').onclick=()=>{$('xD').value=ymd(new Date());$('addm').classList.remove('hide');setTimeout(()=>$('xA').focus(),60)};
+$('fab').onclick=()=>openTx(null);
 $('addX').onclick=()=>$('addm').classList.add('hide');$('addm').onclick=e=>{if(e.target===$('addm'))$('addm').classList.add('hide')};
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.per=b.dataset.p;save();render()});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.per=b.dataset.p;if(S.per==='c'&&!S.cf){S.cf=mon()+'-01';S.ct=ymd(new Date())}save();render()});
+document.querySelectorAll('.cfi').forEach(i=>i.onchange=()=>{S.cf=i.value;if(!S.ct||S.ct<S.cf)S.ct=S.cf;save();render()});
+document.querySelectorAll('.cti').forEach(i=>i.onchange=()=>{S.ct=i.value;if(!S.cf||S.cf>S.ct)S.cf=S.ct;save();render()});
 
 function render(){
 catOpts();const c=S.cfg;$('wRL').textContent=c.type==='d'?'ค่าแรง (บาท/วัน)':'ค่าแรง (บาท/ชั่วโมง)';
 const ob=S.run&&S.run.br.some(b=>!b.e);$('st').textContent=S.run?(ob?'กำลังพัก':'กำลังทำงาน')+' · เข้างาน '+hm(S.run.start)+' · พักแล้ว '+S.run.br.length+' ช่วง':(IDLE[document.documentElement.dataset.theme||'']||IDLE['']);$('st').className='mu'+(S.run?' pulse':'');$('go').textContent=S.run?'ออกงาน':'เข้างาน';$('go').className=S.run?'':'p';$('brk').classList.toggle('hide',!S.run);$('brk').textContent=ob?'กลับมาทำงาน':'เริ่มพัก';$('live').textContent=S.run?$('live').textContent:'';tick();
-const ds=byDay(monthLogs());const R=range();const pd=byDay(S.logs.filter(l=>{const d=ymd(new Date(l.start));return d>=R.a&&d<=R.b}));let H=0,O=0,P=0;pd.forEach(x=>{H+=x.net;O+=x.ot;P+=x.pay});const days=new Set(pd.map(x=>x.d));$('sL').textContent='ค่าแรง'+R.l;drawChart();drawGoal(ds.reduce((a,x)=>a+x.pay,0));document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===(S.per||'m')));const mx=Math.max(1,...ds.map(x=>x.pay));
+const ds=byDay(monthLogs());const R=range();const pd=byDay(S.logs.filter(l=>{const d=ymd(new Date(l.start));return d>=R.a&&d<=R.b}));let H=0,O=0,P=0;pd.forEach(x=>{H+=x.net;O+=x.ot;P+=x.pay});const days=new Set(pd.map(x=>x.d));$('sL').textContent='ค่าแรง'+R.l;drawChart();drawGoal(ds.reduce((a,x)=>a+x.pay,0));document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===(S.per||'m')));document.querySelectorAll('.cr').forEach(c=>c.classList.toggle('hide',(S.per||'m')!=='c'));document.querySelectorAll('.cfi').forEach(i=>{i.value=R.a});document.querySelectorAll('.cti').forEach(i=>{i.value=R.b});const mx=Math.max(1,...ds.map(x=>x.pay));
 const WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
 $('logs').innerHTML=ds.length?ds.map(x=>{const dt=new Date(x.d+'T00:00'),w=Math.max(5,x.pay/mx*100);
 return '<details class="dy"><summary style="background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 16%,transparent) '+w+'%,transparent '+w+'%)"><span class="dd">'+WD[dt.getDay()]+' '+x.d.split('-').reverse().slice(0,2).join('/')+'</span><span class="dh">'+f1(x.net)+' ชม.'+(x.ot>0?' · OT '+f1(x.ot):'')+(x.bs>0?' · พัก '+Math.round(x.bs*60)+' น.':'')+adTxt(x)+'</span><span class="dp">฿'+fmt(x.pay)+'</span></summary><div class="dx"><div style="padding:6px 0"><button class="s" data-adj="'+x.d+'">ปรับค่าแรงวันนี้</button></div>'
-+x.logs.map(l=>{const k=calc(l);return '<div class="row" style="padding:8px 0"><div><span>'+hm(l.start)+'–'+hm(l.end)+'</span> <span class="mu">'+f1(k.net)+' ชม.</span>'+(l.br&&l.br.length?'<div class="mu">พัก: '+l.br.map(b=>hm(b.s)+'–'+hm(b.e)).join(', ')+'</div>':'')+'</div><button class="s d" data-dl="'+l.id+'">ลบ</button></div>'}).join('')+'</div></details>'}).join(''):'<div class="mu">ยังไม่มีบันทึกในเดือนนี้</div>';
++x.logs.map(l=>{const k=calc(l);return '<div class="row" style="padding:8px 0"><div><span>'+hm(l.start)+'–'+hm(l.end)+'</span> <span class="mu">'+f1(k.net)+' ชม.</span>'+(l.br&&l.br.length?'<div class="mu">พัก: '+l.br.map(b=>hm(b.s)+'–'+hm(b.e)).join(', ')+'</div>':'')+'</div><div style="white-space:nowrap"><button class="s" data-el="'+l.id+'">แก้ไข</button> <button class="s d" data-dl="'+l.id+'">ลบ</button></div></div>'}).join('')+'</div></details>'}).join(''):'<div class="mu">ยังไม่มีบันทึกในเดือนนี้</div>';
 $('sH').textContent=f1(H);$('sO').textContent=f1(O);$('sP').textContent='฿'+fmt(P);$('sD').textContent=days.size;
 document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{if(await ask('ลบบันทึกเวลานี้ใช่ไหม','ลบ')){S.logs=S.logs.filter(l=>l.id!=b.dataset.dl);save();render();sfx('del');toast('ลบแล้ว')}});
 
@@ -284,10 +322,11 @@ $('catList').innerHTML=S.cats.map(x=>'<div class="row"><span>'+esc(x)+'</span><b
 document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{if(S.cats.length<=1)return;S.cats=S.cats.filter(x=>x!==b.dataset.dc);save();render()});
 const q=$('q').value.trim().toLowerCase(),ft=$('fT').value;
 const list=mt.filter(t=>(!ft||t.type===ft)&&(!q||(t.note+t.cat).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
-$('tx').innerHTML=list.length?list.map(t=>'<div class="row" style="align-items:flex-start"><div style="min-width:0"><b>'+esc(t.cat)+'</b> <span class="mu">'+t.date.split('-').reverse().join('/')+'</span><div class="mu">'+esc(t.note||'')+'</div>'+(t.imgs&&t.imgs.length?'<div class="thumbs">'+t.imgs.map((s,i)=>'<img src="'+s+'" data-t="'+t.id+'" data-i="'+i+'" alt="รูปแนบ">').join('')+'</div>':'')+'</div><div style="text-align:right"><div class="'+(t.type==='i'?'inc':'exp')+'">'+(t.type==='i'?'+':'−')+fmt(t.amt)+'</div><button class="s d" data-dt="'+t.id+'">ลบ</button></div></div>').join(''):'<div class="mu">ไม่มีรายการ</div>';
+$('tx').innerHTML=list.length?list.map(t=>'<div class="row" style="align-items:flex-start"><div style="min-width:0"><b>'+esc(t.cat)+'</b> <span class="mu">'+t.date.split('-').reverse().join('/')+'</span><div class="mu">'+esc(t.note||'')+'</div>'+(t.imgs&&t.imgs.length?'<div class="thumbs">'+t.imgs.map((s,i)=>'<img src="'+s+'" data-t="'+t.id+'" data-i="'+i+'" alt="รูปแนบ">').join('')+'</div>':'')+'</div><div style="text-align:right"><div class="'+(t.type==='i'?'inc':'exp')+'">'+(t.type==='i'?'+':'−')+fmt(t.amt)+'</div><button class="s" data-et="'+t.id+'">แก้ไข</button> <button class="s d" data-dt="'+t.id+'">ลบ</button></div></div>').join(''):'<div class="mu">ไม่มีรายการ</div>';
+document.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>openLog(b.dataset.el));document.querySelectorAll('[data-et]').forEach(b=>b.onclick=()=>openTx(+b.dataset.et));
 document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=async()=>{if(await ask('ลบรายการนี้ใช่ไหม','ลบ')){S.tx=S.tx.filter(t=>t.id!=b.dataset.dt);save();render();sfx('del');toast('ลบแล้ว')}});
 document.querySelectorAll('[data-t]').forEach(im=>im.onclick=()=>{$('bigImg').src=im.src;$('big').classList.remove('hide');$('big').scrollIntoView()});
-drawStmt();drawAdj();animateNums()}
+drawStmt();drawAdj();drawStreak();drawBadges();animateNums()}
 
 $('eF').value=mon()+'-01';$('eT').value=ymd(now);
 $('eGo').onclick=()=>{const f=$('eF').value,t=$('eT').value;if(!f||!t||f>t){$('viewer').textContent='เลือกช่วงวันที่ให้ถูกต้อง';return}
@@ -353,11 +392,12 @@ if(Pm>=g&&mon()===ymd(new Date()).slice(0,7)){S.celeb=S.celeb||{};if(!S.celeb[mo
 $('goal').onclick=e=>{if(e.target.id==='goalSet'){show(3);const d=$('wG').closest&&$('wG').closest('details');if(d)d.open=true;setTimeout(()=>$('wG').focus(),120)}};
 $('wG').value=S.goal||'';$('wG').onchange=()=>{S.goal=Math.max(0,parseFloat($('wG').value)||0);save();render();toast(S.goal?'ตั้งเป้าหมายแล้ว':'ยกเลิกเป้าหมายแล้ว')};
 function drawChart(){const per=S.per||'m';let days=[];
-if(per==='m'){const [y,m]=mon().split('-').map(Number),n=new Date(y,m,0).getDate();for(let d=1;d<=n;d++)days.push(mon()+'-'+pad(d))}
+if(per==='c'){const R=range();for(let d=new Date(R.a+'T00:00'),e=new Date(R.b+'T00:00');d<=e;d.setDate(d.getDate()+1))days.push(ymd(d));if(days.length>92)days=days.slice(-92)}
+else if(per==='m'){const [y,m]=mon().split('-').map(Number),n=new Date(y,m,0).getDate();for(let d=1;d<=n;d++)days.push(mon()+'-'+pad(d))}
 else{const t=new Date(),mo=new Date(t.getFullYear(),t.getMonth(),t.getDate()-(t.getDay()+6)%7);for(let i=0;i<7;i++)days.push(ymd(new Date(mo.getFullYear(),mo.getMonth(),mo.getDate()+i)))}
 const m={};byDay(S.logs.filter(l=>days.includes(ymd(new Date(l.start))))).forEach(x=>{m[x.d]=x.pay});
 const mx=Math.max(1,...days.map(d=>m[d]||0)),today=ymd(new Date()),WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
-$('chart').innerHTML='<div class="chart">'+days.map(d=>{const v=m[d]||0;return '<div class="cc" data-d="'+d+'" data-v="'+v+'"><div class="cb'+(d===today?' td':'')+(v?'':' z')+'" style="height:'+Math.max(2,v/mx*100)+'%"></div></div>'}).join('')+'</div><div class="chart cl">'+days.map((d,i)=>'<span>'+(per==='m'?((i+1)%5===1||i===days.length-1?i+1:''):WD[new Date(d+'T00:00').getDay()])+'</span>').join('')+'</div>'}
+$('chart').innerHTML='<div class="chart">'+days.map(d=>{const v=m[d]||0;return '<div class="cc" data-d="'+d+'" data-v="'+v+'"><div class="cb'+(d===today?' td':'')+(v?'':' z')+'" style="height:'+Math.max(2,v/mx*100)+'%"></div></div>'}).join('')+'</div><div class="chart cl">'+days.map((d,i)=>'<span>'+(per==='m'?((i+1)%5===1||i===days.length-1?i+1:''):per==='c'?(i%Math.ceil(days.length/6)===0?d.slice(8)+'/'+d.slice(5,7):''):WD[new Date(d+'T00:00').getDay()])+'</span>').join('')+'</div>'}
 $('chart').onclick=e=>{const c=e.target.closest&&e.target.closest('.cc');if(c)toast(c.dataset.d.split('-').reverse().slice(0,2).join('/')+' · ฿'+fmt(+c.dataset.v))};
 function drawPile(W,H){const b=Math.max(4,Math.min(10,Math.floor(Math.min(W*.8,300)/22))),tot=b*(b+1)/2,tgt=Math.min(tot,Math.round(Math.min(1,GP)*tot));
 if(pileK<tgt)pileK=Math.min(tgt,pileK+1);else if(pileK>tgt)pileK=tgt;let k=0;const base=H-76;cx.globalAlpha=.38;cx.lineWidth=1;
@@ -374,16 +414,31 @@ $('adjList').innerHTML=ak.length?ak.map(d=>{const a=S.adj[d];return '<div class=
 document.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>openAdj(b.dataset.adj));
 document.querySelectorAll('[data-ae]').forEach(b=>b.onclick=()=>openAdj(b.dataset.ae));
 document.querySelectorAll('[data-ad]').forEach(b=>b.onclick=async()=>{if(await ask('ลบการปรับค่าแรงวันนี้ใช่ไหม','ลบ')){delete S.adj[b.dataset.ad];save();render();sfx('del');toast('ลบแล้ว')}})}
-function drawStmt(){const d=$('stD').value||ymd(new Date());
-const tp=x=>{const q=x.split('-');return q[2]+'/'+q[1]+'/'+(+q[0]+543)},pp=v=>v<0?'('+fmt(-v)+')':fmt(v);
-const sg=t=>t.type==='i'?t.amt:-t.amt,before=S.init+S.tx.filter(t=>t.date<d).reduce((a,t)=>a+sg(t),0);
-const dayTx=S.tx.filter(t=>t.date===d),ex=dayTx.filter(t=>t.type==='e'),I=dayTx.filter(t=>t.type==='i').reduce((a,t)=>a+t.amt,0),E=ex.reduce((a,t)=>a+t.amt,0),close=before+I-E;
-const row=(l,v,c)=>'<tr class="'+(c||'')+'"><td>'+l+'</td><td>'+(v==null?'':pp(v))+'</td></tr>';
-$('stmt').innerHTML='<div class="stt">งบสรุปรายรับ–รายจ่าย</div><div class="sts">ประจำวันที่ '+tp(d)+'</div><table><tr class="hd2"><td>รายการ</td><td>จำนวนเงิน (บาท)</td></tr>'
-+row('<b>ยอดตั้งต้น</b>',before)+(I>0?row('บวก: รายรับของวันนั้น',I):'')+row('<b>รายการจ่าย</b>',null)
-+(ex.length?ex.map(t=>row('&emsp;'+esc(t.cat)+(t.note?' – '+esc(t.note):''),t.amt)).join(''):row('&emsp;<i>ไม่มีรายการจ่าย</i>',null))
-+row('รวมรายการจ่าย',E,'tot')+row('<b>ยอดคงเหลือ</b>',close,'net')+'</table><div class="stf">พิมพ์เมื่อ '+tp(ymd(new Date()))+' '+hm(Date.now())+' น. · จากแอปลงเวลางานและบัญชี</div>'}
-$('stD').value=ymd(new Date());$('stD').onchange=()=>drawStmt();
+function stData(){const d=$('stD').value||ymd(new Date()),sg=t=>t.type==='i'?t.amt:-t.amt,before=S.init+S.tx.filter(t=>t.date<d).reduce((a,t)=>a+sg(t),0);
+const dayTx=S.tx.filter(t=>t.date===d),ex=dayTx.filter(t=>t.type==='e'),I=dayTx.filter(t=>t.type==='i').reduce((a,t)=>a+t.amt,0),E=ex.reduce((a,t)=>a+t.amt,0);return{d,before,I,ex,E,close:before+I-E}}
+const tpB=x=>{const q=x.split('-');return q[2]+'/'+q[1]+'/'+(+q[0]+543)},ppB=v=>v<0?'('+fmt(-v)+')':fmt(v);
+function drawStmt(){const D=stData(),row=(l,v,c)=>'<tr class="'+(c||'')+'"><td>'+l+'</td><td>'+(v==null?'':ppB(v))+'</td></tr>';
+$('stmt').innerHTML='<div class="stt">งบสรุปรายรับ–รายจ่าย</div><div class="sts">ประจำวันที่ '+tpB(D.d)+'</div><table><tr class="hd2"><td>รายการ</td><td>จำนวนเงิน (บาท)</td></tr>'
++row('<b>ยอดตั้งต้น</b>',D.before)+(D.I>0?row('บวก: รายรับของวันนั้น',D.I):'')+row('<b>รายการจ่าย</b>',null)
++(D.ex.length?D.ex.map(t=>row('&emsp;'+esc(t.cat)+(t.note?' – '+esc(t.note):''),t.amt)).join(''):row('&emsp;<i>ไม่มีรายการจ่าย</i>',null))
++row('รวมรายการจ่าย',D.E,'tot')+row('<b>ยอดคงเหลือ</b>',D.close,'net')+'</table><div class="stf">พิมพ์เมื่อ '+tpB(ymd(new Date()))+' '+hm(Date.now())+' น. · จากแอปลงเวลางานและบัญชี</div>'}
+function stCanvas(){const D=stData(),sc=2,W=720,PAD=36,FF="system-ui,'Noto Sans Thai','Sarabun',Tahoma,sans-serif";
+const rows=[['b','ยอดตั้งต้น',D.before]];if(D.I>0)rows.push(['n','บวก: รายรับของวันนั้น',D.I]);rows.push(['b','รายการจ่าย',null]);
+if(D.ex.length)D.ex.forEach(t=>rows.push(['i','    '+t.cat+(t.note?' – '+t.note:''),t.amt]));else rows.push(['i','    ไม่มีรายการจ่าย',null]);
+rows.push(['t','รวมรายการจ่าย',D.E],['f','ยอดคงเหลือ',D.close]);
+const RH=44,top=130,H=top+20+rows.length*RH+70,c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const x=c.getContext('2d');x.scale(sc,sc);
+x.fillStyle='#fcfbf7';x.fillRect(0,0,W,H);x.fillStyle='#1b1b1b';x.textAlign='center';x.font='700 28px '+FF;x.fillText('งบสรุปรายรับ–รายจ่าย',W/2,56);x.fillStyle='#444';x.font='20px '+FF;x.fillText('ประจำวันที่ '+tpB(D.d),W/2,90);
+x.textAlign='left';x.fillStyle='#1b1b1b';x.font='700 18px '+FF;x.fillText('รายการ',PAD,top);x.textAlign='right';x.fillText('จำนวนเงิน (บาท)',W-PAD,top);x.fillRect(PAD,top+10,W-2*PAD,1.5);
+let y=top+10;rows.forEach(r=>{y+=RH;const k=r[0];x.textAlign='left';x.fillStyle='#1b1b1b';x.font=(k==='b'||k==='t'||k==='f'?'700 ':'')+'22px '+FF;
+let lab=r[1];while(x.measureText(lab).width>W-2*PAD-190&&lab.length>4)lab=lab.slice(0,-2);if(lab!==r[1])lab+='…';
+x.fillText(lab,PAD,y-14);if(r[2]!=null){x.textAlign='right';x.fillText(ppB(r[2]),W-PAD,y-14)}
+if(k==='t')x.fillRect(PAD,y-RH+6,W-2*PAD,1.5);if(k==='f'){x.fillRect(PAD,y-RH+6,W-2*PAD,1.5);x.fillRect(PAD,y+2,W-2*PAD,1.5);x.fillRect(PAD,y+7,W-2*PAD,1.5)}});
+x.textAlign='center';x.fillStyle='#777';x.font='16px '+FF;x.fillText('พิมพ์เมื่อ '+tpB(ymd(new Date()))+' '+hm(Date.now())+' น. · จากแอปลงเวลางานและบัญชี',W/2,H-24);return c}
+const stBlob=()=>new Promise(r=>stCanvas().toBlob(r,'image/png'));
+function showStImg(){$('stImg').innerHTML='<img alt="งบสรุป" style="max-width:100%;border-radius:8px" src="'+stCanvas().toDataURL('image/png')+'"><div class="mu" style="margin-top:6px">กดค้างที่รูปเพื่อคัดลอกหรือบันทึก</div>'}
+$('stCopy').onclick=async()=>{try{const b=await stBlob();if(navigator.clipboard&&globalThis.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('คัดลอกรูปแล้ว วางในแชทได้เลย');sfx('save')}else throw 0}catch(e){showStImg();toast('คัดลอกอัตโนมัติไม่ได้ กดค้างที่รูปด้านล่าง')}};
+$('stShare').onclick=async()=>{try{const b=await stBlob(),f=new File([b],'statement_'+($('stD').value||ymd(new Date()))+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'งบสรุปรายรับ–รายจ่าย'});else{showStImg();toast('กดค้างที่รูปเพื่อบันทึก')}}catch(e){if(e&&e.name!=='AbortError'){showStImg();toast('กดค้างที่รูปเพื่อบันทึก')}}};
+$('stD').value=ymd(new Date());$('stD').onchange=()=>{$('stImg').innerHTML='';drawStmt()};
 const stGo=n=>{const t=new Date(($('stD').value||ymd(new Date()))+'T00:00');t.setDate(t.getDate()+n);$('stD').value=ymd(t);drawStmt()};
 $('stP').onclick=()=>stGo(-1);$('stN').onclick=()=>stGo(1);
 $('prn').onclick=()=>{try{window.print()}catch(e){toast('เครื่องนี้ไม่รองรับการพิมพ์')}};
@@ -398,13 +453,32 @@ $('rem').onclick=async()=>{S.rem=S.rem||{};S.rem.on=!S.rem.on;const N=typeof Not
 toast(!S.rem.on?'ปิดแจ้งเตือนแล้ว':(N&&N.permission==='granted'?'เปิดแจ้งเตือนแล้ว':'เปิดแจ้งเตือนในแอปแล้ว (เครื่องยังไม่อนุญาตแจ้งเตือนนอกแอป)'));remCheck()};
 $('rT').onchange=()=>{S.rem=S.rem||{};S.rem.t=$('rT').value;S.rem.last='';save();toast(S.rem.t?'ตั้งเตือนเข้างานเวลา '+S.rem.t:'ยกเลิกเตือนเข้างานแล้ว')};
 setInterval(remCheck,30000);
+function PROG(l){const n=S.cfg.norm,ot=l.net>=n;$('pb').classList.remove('hide');$('pb').classList.toggle('ot',ot);$('pbi').style.width=Math.min(100,l.net/n*100)+'%';$('pbt').textContent=ot?'OT แล้ว +'+f1(l.ot)+' ชม.':'วันนี้ '+f1(l.net)+' / '+f1(n)+' ชม.'}
+function floatText(t,x,y,neg){if(RM())return;const e=document.createElement('span');e.className='fl'+(neg?' n':'');e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}
+function tiltSum(e){const sm=e.target.closest('.sum');if(!sm||RM())return;const r=sm.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;sm.style.transform='perspective(600px) rotateY('+(px*14)+'deg) rotateX('+(-py*14)+'deg) scale(1.02)';setTimeout(()=>{sm.style.transform=''},380)}
+function cheer(m){toast(m);sfx('save');[0,250].forEach(t=>setTimeout(()=>burst(innerWidth/2,innerHeight/3),t))}
+function streak(){const ds=new Set(S.logs.map(l=>ymd(new Date(l.start))));if(S.run)ds.add(ymd(new Date(S.run.start)));let n=0;const d=new Date();if(!ds.has(ymd(d)))d.setDate(d.getDate()-1);while(ds.has(ymd(d))){n++;d.setDate(d.getDate()-1)}
+let best=0,cur=0,prev=null;[...ds].sort().forEach(x=>{if(prev&&Math.round((new Date(x+'T00:00')-new Date(prev+'T00:00'))/864e5)===1)cur++;else cur=1;best=Math.max(best,cur);prev=x});return{n,best,days:ds.size}}
+function drawStreak(){const st=streak();$('streak').textContent=st.n>=2?'🔥 ทำงานติดต่อกัน '+st.n+' วัน':st.n===1?'🔥 เริ่มสตรีควันนี้':'';
+const key=ymd(new Date())+':'+st.n;if([3,7,14,30].includes(st.n)&&S.skd!==key){S.skd=key;save();cheer('🔥 ทำงานติดต่อกัน '+st.n+' วัน!')}}
+const BD=[{id:'a',e:'🌱',n:'เริ่มต้น',d:'มีบันทึกเวลาอย่างน้อย 1 วัน',f:c=>c.days>=1},{id:'b',e:'🔥',n:'สตรีค 7 วัน',d:'ทำงานติดต่อกัน 7 วัน',f:c=>c.best>=7},{id:'c',e:'⏰',n:'นักสู้ OT',d:'สะสม OT เกิน 10 ชม.',f:c=>c.ot>=10},
+{id:'d',e:'🎯',n:'ถึงเป้า',d:'ทำรายได้ถึงเป้าหมายรายเดือน',f:c=>c.goal},{id:'e',e:'📸',n:'นักเก็บบิล',d:'แนบรูปบิลหรือสลิปครบ 3 รูป',f:c=>c.img>=3},{id:'f',e:'🧾',n:'นักบัญชี',d:'มีรายการบัญชีครบ 20 รายการ',f:c=>c.tx>=20},{id:'g',e:'🏆',n:'เดือนเต็ม',d:'ทำงาน 20 วันขึ้นไปในเดือนเดียว',f:c=>c.mfull}];
+function drawBadges(){const st=streak(),byd=byDay(S.logs),mm={};byd.forEach(x=>{const k=x.d.slice(0,7);mm[k]=(mm[k]||0)+1});
+const c={days:st.days,best:st.best,ot:byd.reduce((a,x)=>a+x.ot,0),goal:!!(S.celeb&&Object.keys(S.celeb).length),img:S.tx.reduce((a,t)=>a+(t.imgs?t.imgs.length:0),0),tx:S.tx.length,mfull:Object.values(mm).some(v=>v>=20)};
+const was=S.bd||{},unl=BD.filter(b=>b.f(c));
+if(!S.bdInit){unl.forEach(b=>{was[b.id]=1});S.bd=was;S.bdInit=1;save()}else{const fr=unl.filter(b=>!was[b.id]);if(fr.length){fr.forEach(b=>{was[b.id]=1});S.bd=was;save();cheer(fr[0].e+' ได้เหรียญ "'+fr[0].n+'"!')}}
+$('bdg').innerHTML=BD.map(b=>'<div class="bd'+(was[b.id]?'':' lk')+'" data-b="'+b.id+'"><b>'+b.e+'</b>'+b.n+'</div>').join('')}
+$('bdg').onclick=e=>{const el=e.target.closest&&e.target.closest('.bd');if(!el)return;const b=BD.find(x=>x.id===el.dataset.b);toast((el.classList.contains('lk')?'🔒 ':'✅ ')+b.n+' · '+b.d)};
+if(document.addEventListener){let TX=0,TY=0,TT=0;document.addEventListener('touchstart',e=>{const t=e.touches[0];TX=t.clientX;TY=t.clientY;TT=Date.now()},{passive:true});
+document.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-TX,dy=t.clientY-TY;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-TT>700)return;
+if(e.target.closest&&e.target.closest('input,select,textarea,.chart'))return;if(document.querySelector('#mdl:not(.hide),#addm:not(.hide),#adjm:not(.hide),#logm:not(.hide)'))return;const n=PG+(dx<0?1:-1);if(n>=1&&n<=3)show(n,dx<0?'r':'l')},{passive:true})}
 const GL={'':['✦','◆','✧'],alt:['✦','◆','✧'],pirate:['🪙','⚓','💰'],gold:['🪙','💰','✨'],race:['🏁','🔥','💨'],mermaid:['🐚','🫧','✨','🧜‍♀️'],bit:['★','♥','◆'],jp:['🌸','✿','✨']};
 function burst(x,y){if(RM())return;const th=document.documentElement.dataset.theme||'',g=GL[th]||GL[''],R=Math.random;for(let i=0;i<12;i++){const e=document.createElement('span');e.className='bf';e.textContent=g[i%g.length];let a=R()*6.28,d=50+R()*80,dx=Math.cos(a)*d,dy=Math.sin(a)*d-40;
 if(th==='jp'){dx=(R()-.5)*150;dy=60+R()*130}else if(th==='mermaid'){dx=(R()-.5)*90;dy=-(90+R()*140)}else if(th==='race'){dx=-(110+R()*170);dy=(R()-.5)*36}else if(th==='bit'){a=(i%8)*Math.PI/4;dx=Math.cos(a)*95;dy=Math.sin(a)*95}else if(th==='gold'){dx=(R()-.5)*130;dy=-(50+R()*110)}
 e.style.cssText='left:'+x+'px;top:'+y+'px;--dx:'+dx+'px;--dy:'+dy+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),900)}}
 const TM={'':['เข้างานแล้ว','ออกงานแล้ว · บันทึกเวลาเรียบร้อย'],pirate:['⚓ ออกเรือแล้ว','⚓ เทียบท่าแล้ว · บันทึกเวลาเรียบร้อย'],bit:['GAME START!','GAME OVER · บันทึกเวลาแล้ว'],jp:['頑張って! เข้างานแล้ว','お疲れさま! ออกงานแล้ว'],gold:['⛏ เริ่มขุดทองแล้ว','พักขุดแล้ว · บันทึกเวลาเรียบร้อย'],race:['🏁 ออกตัวแล้ว!','🏁 เข้าพิทแล้ว · บันทึกเวลาเรียบร้อย'],mermaid:['🫧 ดำน้ำแล้ว','🐚 ขึ้นฝั่งแล้ว · บันทึกเวลาเรียบร้อย']};
 const IDLE={'':'ยังไม่ได้เข้างาน',pirate:'ยังไม่ได้ออกเรือ ⚓',bit:'PRESS START ▶ ยังไม่ได้เข้างาน',jp:'ยังไม่ได้เข้างาน · お疲れさま',gold:'ยังไม่ได้เข้างาน · พร้อมขุดทอง ⛏',race:'รถยังอยู่ในพิท 🏁 ยังไม่ได้เข้างาน',mermaid:'ยังไม่ได้ดำน้ำ 🫧 ยังไม่ได้เข้างาน'};
-if(document.addEventListener){document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b){if(e.target.closest&&e.target.closest('.sum')){sfx('theme');burst(e.clientX,e.clientY)}return}if(!_sx)sfx('click');if(b.matches('.p,#fab')){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else{fxInit();remCheck()}})}
+if(document.addEventListener){document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b){if(e.target.closest&&e.target.closest('.sum')){sfx('theme');burst(e.clientX,e.clientY);tiltSum(e)}return}if(!_sx)sfx('click');if(b.matches('.p,#fab')){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else{fxInit();remCheck()}})}
 addEventListener('resize',()=>fxInit());
 
 function crc32(u){let t=crc32.t;if(!t){t=crc32.t=[];for(let n=0,c;n<256;n++){c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}let r=-1;for(let i=0;i<u.length;i++)r=t[(r^u[i])&255]^(r>>>8);return(r^-1)>>>0}
@@ -417,41 +491,52 @@ cd.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+d.length});
 const cs=cd.reduce((a,x)=>a+x.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
 return new Blob([...parts,...cd,new Uint8Array(z.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 async function buildXlsx(f,t){
-const tx=S.tx.filter(x=>x.date>=f&&x.date<=t).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
 const X=v=>String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const L='ABCDEFGHIJK',HD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const L='ABCDEFGHIJKLM',HD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',dl=d=>d.split('-').reverse().join('/');
 const cs=(c,r,v,st)=>'<c r="'+c+r+'" t="inlineStr" s="'+(st||0)+'"><is><t xml:space="preserve">'+X(v)+'</t></is></c>';
 const cn=(c,r,v)=>'<c r="'+c+r+'" s="2"><v>'+(Math.round(v*100)/100)+'</v></c>';
 const dimsOf=d=>new Promise(res=>{const im=new Image();im.onload=()=>res([im.naturalWidth||4,im.naturalHeight||3]);im.onerror=()=>res([4,3]);im.src=d});
-const head=['วันที่','ชนิด','ประเภท','จำนวนเงิน (บาท)','รายละเอียด','บิล 1','บิล 2','บิล 3','สลิป 1','สลิป 2','สลิป 3'];
-let rows='<row r="1" ht="24" customHeight="1">'+head.map((h,i)=>cs(L[i],1,h,1)).join('')+'</row>';
-const media=[],anch=[];let I=0,Ti=0,Te=0;
+const sg=x=>x.type==='i'?x.amt:-x.amt,open0=S.init+S.tx.filter(x=>x.date<f).reduce((a,x)=>a+sg(x),0);
+const tx=S.tx.filter(x=>x.date>=f&&x.date<=t).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+const hdr=(arr)=>'<row r="1" ht="24" customHeight="1">'+arr.map((h,i)=>cs(L[i],1,h,1)).join('')+'</row>';
+/* ชีต 1: รายวัน */
+let r1=hdr(['วันที่','ยอดตั้งต้น','รายรับ','รายจ่าย','คงเหลือ']),bal=open0,TI=0,TE=0,n1=2;
+for(const d=new Date(f+'T00:00'),e=new Date(t+'T00:00');d<=e;d.setDate(d.getDate()+1)){const k=ymd(d),dt=tx.filter(x=>x.date===k),I=dt.filter(x=>x.type==='i').reduce((a,x)=>a+x.amt,0),E=dt.filter(x=>x.type==='e').reduce((a,x)=>a+x.amt,0);
+r1+='<row r="'+n1+'">'+cs('A',n1,dl(k))+cn('B',n1,bal)+cn('C',n1,I)+cn('D',n1,E)+cn('E',n1,bal+I-E)+'</row>';bal+=I-E;TI+=I;TE+=E;n1++}
+n1++;r1+='<row r="'+n1+'">'+cs('A',n1,'รวม',1)+cn('B',n1,open0)+cn('C',n1,TI)+cn('D',n1,TE)+cn('E',n1,bal)+'</row>';
+/* ชีต 2: รายการ + รูปบิล/สลิป */
+let rows=hdr(['วันที่','ชนิด','ประเภท','รายรับ (บาท)','รายจ่าย (บาท)','คงเหลือ (บาท)','รายละเอียด','บิล 1','บิล 2','บิล 3','สลิป 1','สลิป 2','สลิป 3']);
+const media=[],anch=[];let I=0,bl=open0;
 for(let i=0;i<tx.length;i++){const x=tx[i],r=i+2,im=x.imgs||[],nb=x.nb==null?im.length:x.nb,slots=[];
-im.slice(0,nb).slice(0,3).forEach((d,k)=>slots.push([5+k,d]));im.slice(nb).slice(0,3).forEach((d,k)=>slots.push([8+k,d]));
-if(x.type==='i')Ti+=x.amt;else Te+=x.amt;
-rows+='<row r="'+r+'"'+(slots.length?' ht="100" customHeight="1"':'')+'>'+cs('A',r,x.date.split('-').reverse().join('/'))+cs('B',r,x.type==='i'?'รายรับ':'รายจ่าย')+cs('C',r,x.cat)+cn('D',r,x.amt)+cs('E',r,x.note||'')+'</row>';
+im.slice(0,nb).slice(0,3).forEach((d,k)=>slots.push([7+k,d]));im.slice(nb).slice(0,3).forEach((d,k)=>slots.push([10+k,d]));
+bl+=sg(x);
+rows+='<row r="'+r+'"'+(slots.length?' ht="100" customHeight="1"':'')+'>'+cs('A',r,dl(x.date))+cs('B',r,x.type==='i'?'รายรับ':'รายจ่าย')+cs('C',r,x.cat)+(x.type==='i'?cn('D',r,x.amt):'')+(x.type==='e'?cn('E',r,x.amt):'')+cn('F',r,bl)+cs('G',r,x.note||'')+'</row>';
 for(const [c,d] of slots){const b64=(d.split(',')[1]||'');if(!b64)continue;const by=Uint8Array.from(atob(b64),ch=>ch.charCodeAt(0));const [w,h]=await dimsOf(d);const k=Math.min(125/w,125/h),ew=Math.round(w*k*9525),eh=Math.round(h*k*9525);I++;media.push({n:'xl/media/image'+I+'.jpeg',d:by});
 anch.push('<xdr:oneCellAnchor><xdr:from><xdr:col>'+c+'</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>'+(r-1)+'</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from><xdr:ext cx="'+ew+'" cy="'+eh+'"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="'+(I+1)+'" name="Picture '+I+'"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId'+I+'"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+ew+'" cy="'+eh+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>')}}
-let rr=tx.length+3;[['รวมรายรับ',Ti],['รวมรายจ่าย',Te],['คงเหลือสุทธิ',Ti-Te]].forEach(a=>{rows+='<row r="'+rr+'">'+cs('C',rr,a[0],1)+cn('D',rr,a[1])+'</row>';rr++});
+const rr=tx.length+3;rows+='<row r="'+rr+'">'+cs('C',rr,'รวม',1)+cn('D',rr,TI)+cn('E',rr,TE)+cn('F',rr,bal)+'</row>';
 const NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
 const col=(a,b,w)=>'<col min="'+a+'" max="'+b+'" width="'+w+'" customWidth="1"/>';
-const sh1=HD+'<worksheet '+NS+'><cols>'+col(1,1,12)+col(2,2,10)+col(3,3,16)+col(4,4,16)+col(5,5,28)+col(6,11,19)+'</cols><sheetData>'+rows+'</sheetData>'+(I?'<drawing r:id="rId1"/>':'')+'</worksheet>';
+const sh1=HD+'<worksheet '+NS+'><cols>'+col(1,1,14)+col(2,5,16)+'</cols><sheetData>'+r1+'</sheetData></worksheet>';
+const sh2=HD+'<worksheet '+NS+'><cols>'+col(1,1,12)+col(2,2,10)+col(3,3,16)+col(4,6,15)+col(7,7,28)+col(8,13,19)+'</cols><sheetData>'+rows+'</sheetData>'+(I?'<drawing r:id="rId1"/>':'')+'</worksheet>';
+/* ชีต 3: เวลางาน */
 const lg=S.logs.filter(l=>{const d=ymd(new Date(l.start));return d>=f&&d<=t}),ds=byDay(lg).reverse();
-let r2='<row r="1" ht="24" customHeight="1">'+['วันที่','ช่วงเวลา','พักรวม (นาที)','ชั่วโมงสุทธิ','OT (ชม.)','ค่าแรง (บาท)'].map((h,i)=>cs('ABCDEF'[i],1,h,1)).join('')+'</row>';
-let TH=0,TO=0,TP=0;ds.forEach((x,i)=>{const r=i+2;TH+=x.net;TO+=x.ot;TP+=x.pay;r2+='<row r="'+r+'">'+cs('A',r,x.d.split('-').reverse().join('/'))+cs('B',r,x.logs.map(l=>hm(l.start)+'–'+hm(l.end)).join(', '))+cn('C',r,Math.round(x.bs*60))+cn('D',r,x.net)+cn('E',r,x.ot)+cn('F',r,x.pay)+'</row>'});
+let r2=hdr(['วันที่','ช่วงเวลา','พักรวม (นาที)','ชั่วโมงสุทธิ','OT (ชม.)','ค่าแรง (บาท)']);
+let TH=0,TO=0,TP=0;ds.forEach((x,i)=>{const r=i+2;TH+=x.net;TO+=x.ot;TP+=x.pay;r2+='<row r="'+r+'">'+cs('A',r,dl(x.d))+cs('B',r,x.logs.map(l=>hm(l.start)+'–'+hm(l.end)).join(', '))+cn('C',r,Math.round(x.bs*60))+cn('D',r,x.net)+cn('E',r,x.ot)+cn('F',r,x.pay)+'</row>'});
 const tr=ds.length+3;r2+='<row r="'+tr+'">'+cs('A',tr,'รวม',1)+cn('D',tr,TH)+cn('E',tr,TO)+cn('F',tr,TP)+'</row>';
-const sh2=HD+'<worksheet '+NS+'><cols>'+col(1,1,12)+col(2,2,34)+col(3,6,16)+'</cols><sheetData>'+r2+'</sheetData></worksheet>';
+const sh3=HD+'<worksheet '+NS+'><cols>'+col(1,1,12)+col(2,2,34)+col(3,6,16)+'</cols><sheetData>'+r2+'</sheetData></worksheet>';
 const R='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const ST=HD+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F6E8A"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
-const CT=HD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+(I?'<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>':'')+'</Types>';
+const WS='application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml';
+const CT=HD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+WS+'"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="'+WS+'"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="'+WS+'"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+(I?'<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>':'')+'</Types>';
+const PR='<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">';
 const files=[{n:'[Content_Types].xml',d:CT},
-{n:'_rels/.rels',d:HD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
-{n:'xl/workbook.xml',d:HD+'<workbook '+NS+'><sheets><sheet name="รายการ" sheetId="1" r:id="rId1"/><sheet name="เวลางาน" sheetId="2" r:id="rId2"/></sheets></workbook>'},
-{n:'xl/_rels/workbook.xml.rels',d:HD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R+'/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="'+R+'/styles" Target="styles.xml"/></Relationships>'},
-{n:'xl/styles.xml',d:ST},{n:'xl/worksheets/sheet1.xml',d:sh1},{n:'xl/worksheets/sheet2.xml',d:sh2}];
-if(I){files.push({n:'xl/worksheets/_rels/sheet1.xml.rels',d:HD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/drawing" Target="../drawings/drawing1.xml"/></Relationships>'},
+{n:'_rels/.rels',d:HD+PR+'<Relationship Id="rId1" Type="'+R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+{n:'xl/workbook.xml',d:HD+'<workbook '+NS+'><sheets><sheet name="รายวัน" sheetId="1" r:id="rId1"/><sheet name="รายการ" sheetId="2" r:id="rId2"/><sheet name="เวลางาน" sheetId="3" r:id="rId3"/></sheets></workbook>'},
+{n:'xl/_rels/workbook.xml.rels',d:HD+PR+'<Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R+'/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="'+R+'/worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="'+R+'/styles" Target="styles.xml"/></Relationships>'},
+{n:'xl/styles.xml',d:ST},{n:'xl/worksheets/sheet1.xml',d:sh1},{n:'xl/worksheets/sheet2.xml',d:sh2},{n:'xl/worksheets/sheet3.xml',d:sh3}];
+if(I){files.push({n:'xl/worksheets/_rels/sheet2.xml.rels',d:HD+PR+'<Relationship Id="rId1" Type="'+R+'/drawing" Target="../drawings/drawing1.xml"/></Relationships>'},
 {n:'xl/drawings/drawing1.xml',d:HD+'<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="'+R+'">'+anch.join('')+'</xdr:wsDr>'},
-{n:'xl/drawings/_rels/drawing1.xml.rels',d:HD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+media.map((m,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+R+'/image" Target="../media/image'+(i+1)+'.jpeg"/>').join('')+'</Relationships>'});media.forEach(m=>files.push(m))}
+{n:'xl/drawings/_rels/drawing1.xml.rels',d:HD+PR+media.map((m,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+R+'/image" Target="../media/image'+(i+1)+'.jpeg"/>').join('')+'</Relationships>'});media.forEach(m=>files.push(m))}
 return zipB(files)}
 $('eX').onclick=async()=>{const f=$('eF').value,t=$('eT').value;if(!f||!t||f>t){toast('เลือกช่วงวันที่ให้ถูกต้อง');return}toast('กำลังสร้างไฟล์ Excel…');
 try{const b=await buildXlsx(f,t),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='report_'+f+'_'+t+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('ส่งออก Excel แล้ว')}catch(e){toast('ส่งออกไม่สำเร็จ ลองใหม่อีกครั้ง')}};
