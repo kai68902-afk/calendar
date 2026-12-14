@@ -38,7 +38,7 @@ label{display:block;font-size:14px;color:var(--mu);margin-bottom:2px}
 .hide{display:none}details summary{cursor:pointer;color:var(--ac);padding:6px 0}#viewer{text-align:center}#viewer img{max-width:100%;border-radius:10px}
 .sum{background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--ac) 16%,transparent),transparent 75%),color-mix(in srgb,var(--ac) 8%,var(--card));border-radius:18px;padding:22px 18px;margin-bottom:14px;text-align:center}
 .sumv{font:500 clamp(34px,11vw,56px)/1.15 var(--fd);color:var(--ac);text-shadow:0 0 18px color-mix(in srgb,var(--ac) 55%,transparent);margin:4px 0;font-variant-numeric:tabular-nums}.sumline{font-size:15px;margin-top:4px}
-#mdl,#addm,#adjm,#logm{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#mdl.hide,#addm.hide,#adjm.hide,#logm.hide{display:none}
+#mdl,#addm,#adjm,#logm,#runm{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#mdl.hide,#addm.hide,#adjm.hide,#logm.hide,#runm.hide{display:none}
 .sheet{width:min(440px,100%);background:var(--card);border-radius:22px;padding:24px 22px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 36px color-mix(in srgb,var(--ac) 20%,transparent);animation:up .22s ease-out}.sheet p{font-size:17px;margin:0 0 20px}.acts{display:flex;gap:10px}.acts button{flex:1}
 @keyframes up{from{transform:translateY(28px);opacity:0}}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);opacity:0;pointer-events:none;z-index:40;max-width:88vw;text-align:center;padding:11px 20px;border-radius:999px;font-size:14px;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--tx);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 45%,transparent),0 8px 24px rgba(0,0,0,.4);transition:opacity .25s,transform .25s}#toast.on{opacity:1;transform:translate(-50%,0)}
@@ -136,7 +136,7 @@ button:active{transform:scale(.95)}
 <section id="p1">
 <div class="card" style="text-align:center">
 <div class="mu" id="st">ยังไม่ได้เข้างาน</div><div class="big" id="clk">00:00:00</div>
-<div class="mu" id="live"></div><div class="pb hide" id="pb"><i id="pbi"></i></div><div class="mu" id="pbt" style="margin-bottom:6px"></div><div class="mu" id="streak" style="margin-bottom:12px"></div>
+<div class="mu" id="live"></div><div class="pb hide" id="pb"><i id="pbi"></i></div><div class="mu" id="pbt" style="margin-bottom:6px"></div><div class="mu" id="streak" style="margin-bottom:10px"></div><button class="s hide" id="runEd" style="margin-bottom:12px">✎ แก้เวลาเข้างาน</button>
 <div style="display:flex;gap:8px"><button class="p" id="go" style="flex:1;min-height:46px">เข้างาน</button><button id="brk" class="hide" style="flex:1;min-height:46px">เริ่มพัก</button></div></div>
 
 <div class="card"><h2>สรุปข้อมูล</h2>
@@ -205,6 +205,10 @@ button:active{transform:scale(.95)}
 <div><label>พักรวม (นาที)</label><input type="number" id="lK" min="0" step="1" placeholder="ว่าง = ค่าเริ่มต้น"></div><div></div></div>
 <div class="mu" style="margin-bottom:14px">ถ้าออกงานข้ามเที่ยงคืน ให้ใส่เวลาออกน้อยกว่าเวลาเข้า ระบบจะนับเป็นวันถัดไป</div>
 <div class="acts"><button id="lCancel">ยกเลิก</button><button class="p" id="lSave">บันทึก</button></div></div></div>
+<div id="runm" class="hide"><div class="sheet"><div class="sh"><h2 style="margin:0;flex:1">แก้เวลาเข้างาน</h2><button id="runX" class="s">ปิด</button></div>
+<div class="g"><div><label>วันที่เข้างาน</label><input type="date" id="rD"></div><div><label>เวลาเข้า</label><input type="time" id="rI"></div></div>
+<div class="mu" style="margin-bottom:14px">ใช้เมื่อลืมกดเข้างานตอนมาถึง ตั้งเวลาย้อนหลังได้ นาฬิกากับค่าแรงจะนับต่อจากเวลาที่ตั้ง</div>
+<div class="acts"><button id="runCancel">ยกเลิก</button><button class="p" id="runSave">บันทึก</button></div></div></div>
 <div id="mdl" class="hide"><div class="sheet"><p id="mT"></p><div class="acts"><button id="mN">ยกเลิก</button><button class="p" id="mY">ยืนยัน</button></div></div></div><div id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -216,6 +220,7 @@ let S={cfg:{type:'h',rate:60,norm:8,ot:1.5,brk:1},init:0,logs:[],tx:[],cats:['�
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 let storeOK=true;
 S.adj=S.adj||{};
+if(!S.since)S.since=(S.logs.length+S.tx.length>0)?Date.now()-8*864e5:Date.now();
 if(typeof S.run==='number')S.run={start:S.run,br:[]};
 try{if(localStorage.getItem('tl_theme')==='alt')document.documentElement.dataset.theme='alt'}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(storeOK){storeOK=false;toast('พื้นที่เก็บข้อมูลเต็ม ลบรูปหรือรายการเก่าบางส่วนก่อน')}}}
@@ -269,13 +274,13 @@ function catOpts(){const c=S.cats.concat(['ค่าแรง']);$('xC').innerHT
 $('ncA').onclick=()=>{const v=$('nc').value.trim();if(v&&!S.cats.includes(v)&&v!=='ค่าแรง'){S.cats.push(v);$('nc').value='';save();render()}};
 function compress(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=800,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.6))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(file)})}
 $('xAdd').onclick=async()=>{const a=parseFloat($('xA').value);if(!(a>0)){$('xMsg').textContent='กรอกจำนวนเงินมากกว่า 0';return}
-const nbI=[],nsI=[];for(const f of [...$('xB').files]){const d=await compress(f);if(d)nbI.push(d)}for(const f of [...$('xS').files]){const d=await compress(f);if(d)nsI.push(d)}
+const nbI=[],nsI=[];for(const f of [...$('xB').files]){const d=await compress(f);if(d)nbI.push(await putImg(d))}for(const f of [...$('xS').files]){const d=await compress(f);if(d)nsI.push(await putImg(d))}
 const bills=XE.bills.concat(nbI),slips=XE.slips.concat(nsI),data={type:$('xT').value,cat:$('xC').value,amt:a,note:$('xN').value.trim(),date:$('xD').value||ymd(new Date()),imgs:bills.concat(slips),nb:bills.length};
 const was=editId;let t;if(was){t=S.tx.find(x=>x.id===was);if(t)Object.assign(t,data)}else{t=Object.assign({id:Date.now()},data);S.tx.push(t)}
 $('xA').value='';$('xN').value='';$('xB').value='';$('xS').value='';$('xMsg').textContent='';editId=null;toast(was?'แก้ไขรายการแล้ว':'เพิ่มรายการแล้ว');sfx('save');$('addm').classList.add('hide');
-if(!was)floatText((t.type==='i'?'+':'−')+'฿'+fmt(t.amt),innerWidth-56,innerHeight-150,t.type!=='i');save();render(true)};
+if(!was)floatText((t.type==='i'?'+':'−')+'฿'+fmt(t.amt),innerWidth-56,innerHeight-150,t.type!=='i');save();gcImgs();render(true)};
 let editId=null,XE={bills:[],slips:[]};
-function drawXImgs(){const g=(arr,k,lab)=>arr.length?'<div class="mu">'+lab+'</div>'+arr.map((d,i)=>'<span class="xi"><img src="'+d+'" alt=""><button type="button" data-xr="'+k+':'+i+'" aria-label="เอารูปออก">×</button></span>').join(''):'';
+function drawXImgs(){const g=(arr,k,lab)=>arr.length?'<div class="mu">'+lab+'</div>'+arr.map((d,i)=>U(d)?'<span class="xi"><img src="'+U(d)+'" alt=""><button type="button" data-xr="'+k+':'+i+'" aria-label="เอารูปออก">×</button></span>':'').join(''):'';
 $('xImgs').innerHTML=g(XE.bills,'b','รูปบิลเดิม')+g(XE.slips,'s','รูปสลิปเดิม')}
 $('xImgs').onclick=e=>{const b=e.target.closest&&e.target.closest('[data-xr]');if(!b)return;const q=b.dataset.xr.split(':');XE[q[0]==='b'?'bills':'slips'].splice(+q[1],1);drawXImgs()};
 function openTx(id){editId=id||null;const t=id?S.tx.find(x=>x.id===id):null;if(id&&!t){editId=null;return}
@@ -304,7 +309,7 @@ document.querySelectorAll('.cti').forEach(i=>i.onchange=()=>{S.ct=i.value;if(!S.
 
 function render(){
 catOpts();const c=S.cfg;$('wRL').textContent=c.type==='d'?'ค่าแรง (บาท/วัน)':'ค่าแรง (บาท/ชั่วโมง)';
-const ob=S.run&&S.run.br.some(b=>!b.e);$('st').textContent=S.run?(ob?'กำลังพัก':'กำลังทำงาน')+' · เข้างาน '+hm(S.run.start)+' · พักแล้ว '+S.run.br.length+' ช่วง':(IDLE[document.documentElement.dataset.theme||'']||IDLE['']);$('st').className='mu'+(S.run?' pulse':'');$('go').textContent=S.run?'ออกงาน':'เข้างาน';$('go').className=S.run?'':'p';$('brk').classList.toggle('hide',!S.run);$('brk').textContent=ob?'กลับมาทำงาน':'เริ่มพัก';$('live').textContent=S.run?$('live').textContent:'';tick();
+const ob=S.run&&S.run.br.some(b=>!b.e);$('st').textContent=S.run?(ob?'กำลังพัก':'กำลังทำงาน')+' · เข้างาน '+hm(S.run.start)+' · พักแล้ว '+S.run.br.length+' ช่วง':(IDLE[document.documentElement.dataset.theme||'']||IDLE['']);$('st').className='mu'+(S.run?' pulse':'');$('go').textContent=S.run?'ออกงาน':'เข้างาน';$('go').className=S.run?'':'p';$('brk').classList.toggle('hide',!S.run);$('runEd').classList.toggle('hide',!S.run);$('brk').textContent=ob?'กลับมาทำงาน':'เริ่มพัก';$('live').textContent=S.run?$('live').textContent:'';tick();
 const ds=byDay(monthLogs());const R=range();const pd=byDay(S.logs.filter(l=>{const d=ymd(new Date(l.start));return d>=R.a&&d<=R.b}));let H=0,O=0,P=0;pd.forEach(x=>{H+=x.net;O+=x.ot;P+=x.pay});const days=new Set(pd.map(x=>x.d));$('sL').textContent='ค่าแรง'+R.l;drawChart();drawGoal(ds.reduce((a,x)=>a+x.pay,0));document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===(S.per||'m')));document.querySelectorAll('.cr').forEach(c=>c.classList.toggle('hide',(S.per||'m')!=='c'));document.querySelectorAll('.cfi').forEach(i=>{i.value=R.a});document.querySelectorAll('.cti').forEach(i=>{i.value=R.b});const mx=Math.max(1,...ds.map(x=>x.pay));
 const WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
 $('logs').innerHTML=ds.length?ds.map(x=>{const dt=new Date(x.d+'T00:00'),w=Math.max(5,x.pay/mx*100);
@@ -322,9 +327,9 @@ $('catList').innerHTML=S.cats.map(x=>'<div class="row"><span>'+esc(x)+'</span><b
 document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{if(S.cats.length<=1)return;S.cats=S.cats.filter(x=>x!==b.dataset.dc);save();render()});
 const q=$('q').value.trim().toLowerCase(),ft=$('fT').value;
 const list=mt.filter(t=>(!ft||t.type===ft)&&(!q||(t.note+t.cat).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
-$('tx').innerHTML=list.length?list.map(t=>'<div class="row" style="align-items:flex-start"><div style="min-width:0"><b>'+esc(t.cat)+'</b> <span class="mu">'+t.date.split('-').reverse().join('/')+'</span><div class="mu">'+esc(t.note||'')+'</div>'+(t.imgs&&t.imgs.length?'<div class="thumbs">'+t.imgs.map((s,i)=>'<img src="'+s+'" data-t="'+t.id+'" data-i="'+i+'" alt="รูปแนบ">').join('')+'</div>':'')+'</div><div style="text-align:right"><div class="'+(t.type==='i'?'inc':'exp')+'">'+(t.type==='i'?'+':'−')+fmt(t.amt)+'</div><button class="s" data-et="'+t.id+'">แก้ไข</button> <button class="s d" data-dt="'+t.id+'">ลบ</button></div></div>').join(''):'<div class="mu">ไม่มีรายการ</div>';
+$('tx').innerHTML=list.length?list.map(t=>'<div class="row" style="align-items:flex-start"><div style="min-width:0"><b>'+esc(t.cat)+'</b> <span class="mu">'+t.date.split('-').reverse().join('/')+'</span><div class="mu">'+esc(t.note||'')+'</div>'+(t.imgs&&t.imgs.length?'<div class="thumbs">'+t.imgs.filter(U).map((s,i)=>'<img src="'+U(s)+'" data-t="'+t.id+'" data-i="'+i+'" alt="รูปแนบ">').join('')+'</div>':'')+'</div><div style="text-align:right"><div class="'+(t.type==='i'?'inc':'exp')+'">'+(t.type==='i'?'+':'−')+fmt(t.amt)+'</div><button class="s" data-et="'+t.id+'">แก้ไข</button> <button class="s d" data-dt="'+t.id+'">ลบ</button></div></div>').join(''):'<div class="mu">ไม่มีรายการ</div>';
 document.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>openLog(b.dataset.el));document.querySelectorAll('[data-et]').forEach(b=>b.onclick=()=>openTx(+b.dataset.et));
-document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=async()=>{if(await ask('ลบรายการนี้ใช่ไหม','ลบ')){S.tx=S.tx.filter(t=>t.id!=b.dataset.dt);save();render();sfx('del');toast('ลบแล้ว')}});
+document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=async()=>{if(await ask('ลบรายการนี้ใช่ไหม','ลบ')){S.tx=S.tx.filter(t=>t.id!=b.dataset.dt);save();gcImgs();render();sfx('del');toast('ลบแล้ว')}});
 document.querySelectorAll('[data-t]').forEach(im=>im.onclick=()=>{$('bigImg').src=im.src;$('big').classList.remove('hide');$('big').scrollIntoView()});
 drawStmt();drawAdj();drawStreak();drawBadges();animateNums()}
 
@@ -342,8 +347,8 @@ rows.forEach((v,i)=>{x.fillStyle=mu;x.font='22px system-ui,sans-serif';x.fillTex
 x.fillStyle=tx;x.font='500 22px system-ui,sans-serif';x.fillText('รายจ่ายตามประเภท',32,290);
 ent.forEach((e,i)=>{const y=330+i*34;x.fillStyle=mu;x.font='20px system-ui,sans-serif';x.fillText(e[0],32,y);x.fillStyle='#d85a30';x.fillRect(220,y-16,Math.max(4,e[1]/ent[0][1]*300),16);x.fillStyle=tx;x.textAlign='right';x.fillText('฿'+fmt(e[1]),688,y);x.textAlign='left'});
 $('viewer').innerHTML='<img alt="รูปสรุป" style="max-width:100%;border-radius:8px;border:.5px solid var(--bd)" src="'+c.toDataURL('image/png')+'">'};
-$('bkE').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('สร้างไฟล์สำรองแล้ว')};
-$('bkI').onchange=async()=>{const f=$('bkI').files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.logs)||!Array.isArray(d.tx))throw 0;if(!await ask('นำเข้าไฟล์นี้จะแทนที่ข้อมูลปัจจุบันทั้งหมด ต้องการทำต่อไหม','นำเข้า'))return;S=Object.assign(S,d);save();location.reload()}catch(e){$('bkM').textContent='ไฟล์ไม่ถูกต้อง'}};
+$('bkE').onclick=doBackup;
+$('bkI').onchange=async()=>{const f=$('bkI').files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.logs)||!Array.isArray(d.tx))throw 0;if(!await ask('นำเข้าไฟล์นี้จะแทนที่ข้อมูลปัจจุบันทั้งหมด ต้องการทำต่อไหม','นำเข้า'))return;const im=d._img||{};delete d._img;if(IDB){for(const id in im)await idbPut(id,im[id])}else d.tx.forEach(t=>{t.imgs=(t.imgs||[]).map(x=>im[x]||x)});S=Object.assign(S,d);save();location.reload()}catch(e){$('bkM').textContent='ไฟล์ไม่ถูกต้อง'}};
 const THEMES=[{k:'',n:'✦ ไซไฟ'},{k:'alt',n:'💜 ไซไฟม่วง'},{k:'pirate',n:'🏴‍☠️ โจรสลัด'},{k:'bit',n:'👾 8-bit'},{k:'jp',n:'🌸 ญี่ปุ่น'},{k:'gold',n:'🪙 ทองคำ'},{k:'race',n:'🏎️ รถแข่ง'},{k:'mermaid',n:'🧜‍♀️ เมอร์เมด'}];
 function setTheme(k,q){const r=document.documentElement;if(k)r.dataset.theme=k;else delete r.dataset.theme;try{localStorage.setItem('tl_theme',k)}catch(e){}
 $('thc').innerHTML=THEMES.map(t=>'<button class="s'+(t.k===k?' on':'')+'" data-k="'+t.k+'">'+t.n+'</button>').join('');fxInit();if(!q){sfx('theme');render()}}
@@ -471,7 +476,31 @@ $('bdg').innerHTML=BD.map(b=>'<div class="bd'+(was[b.id]?'':' lk')+'" data-b="'+
 $('bdg').onclick=e=>{const el=e.target.closest&&e.target.closest('.bd');if(!el)return;const b=BD.find(x=>x.id===el.dataset.b);toast((el.classList.contains('lk')?'🔒 ':'✅ ')+b.n+' · '+b.d)};
 if(document.addEventListener){let TX=0,TY=0,TT=0;document.addEventListener('touchstart',e=>{const t=e.touches[0];TX=t.clientX;TY=t.clientY;TT=Date.now()},{passive:true});
 document.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-TX,dy=t.clientY-TY;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-TT>700)return;
-if(e.target.closest&&e.target.closest('input,select,textarea,.chart'))return;if(document.querySelector('#mdl:not(.hide),#addm:not(.hide),#adjm:not(.hide),#logm:not(.hide)'))return;const n=PG+(dx<0?1:-1);if(n>=1&&n<=3)show(n,dx<0?'r':'l')},{passive:true})}
+if(e.target.closest&&e.target.closest('input,select,textarea,.chart'))return;if(document.querySelector('#mdl:not(.hide),#addm:not(.hide),#adjm:not(.hide),#logm:not(.hide),#runm:not(.hide)'))return;const n=PG+(dx<0?1:-1);if(n>=1&&n<=3)show(n,dx<0?'r':'l')},{passive:true})}
+let IDB=null;const IMG={};
+function idbOpen(){return new Promise(res=>{try{const r=indexedDB.open('tl_img',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
+const idbS=m=>IDB.transaction('img',m).objectStore('img');
+function idbPut(id,d){return new Promise(res=>{if(!IDB)return res(false);try{const q=idbS('readwrite').put(d,id);q.onsuccess=()=>res(true);q.onerror=()=>res(false)}catch(e){res(false)}})}
+function idbDel(id){return new Promise(res=>{if(!IDB)return res();try{const q=idbS('readwrite').delete(id);q.onsuccess=q.onerror=()=>res()}catch(e){res()}})}
+function idbAll(){return new Promise(res=>{const o={};if(!IDB)return res(o);try{const q=idbS('readonly').openCursor();q.onsuccess=()=>{const c=q.result;if(c){o[c.key]=c.value;c.continue()}else res(o)};q.onerror=()=>res(o)}catch(e){res(o)}})}
+const U=x=>x?(String(x).startsWith('data:')?x:(IMG[x]||'')):'';
+async function putImg(d){const id='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);IMG[id]=d;if(IDB&&await idbPut(id,d))return id;delete IMG[id];return d}
+const usedIds=()=>{const u=new Set();S.tx.forEach(t=>(t.imgs||[]).forEach(i=>u.add(i)));return u};
+async function gcImgs(){const u=usedIds();for(const id of Object.keys(IMG)){if(!u.has(id)){delete IMG[id];await idbDel(id)}}}
+async function migImgs(){let ch=false;for(const t of S.tx){if(!t.imgs)continue;for(let i=0;i<t.imgs.length;i++){const x=t.imgs[i];if(typeof x==='string'&&x.startsWith('data:')){const id=await putImg(x);if(!id.startsWith('data:')){t.imgs[i]=id;ch=true}}}}if(ch)save()}
+async function doBackup(){const im={};usedIds().forEach(id=>{if(IMG[id])im[id]=IMG[id]});S.lastBk=Date.now();save();
+const b=new Blob([JSON.stringify(Object.assign({},S,{_img:im}))],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('สร้างไฟล์สำรองแล้ว · เก็บไว้ที่ปลอดภัย เช่น ไดรฟ์หรือไลน์');updBk()}
+const bkDays=()=>Math.floor((Date.now()-(S.lastBk||S.since||Date.now()))/864e5);
+async function updBk(){let u='';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();u=' · ใช้พื้นที่ '+((e.usage||0)/1048576).toFixed(1)+' MB'}}catch(e){}
+const d=bkDays(),has=S.logs.length+S.tx.length>0;$('bkM').textContent=(S.lastBk?'สำรองล่าสุด '+new Date(S.lastBk).toLocaleDateString('th-TH')+' ('+d+' วันที่แล้ว)':'ยังไม่เคยสำรองข้อมูล')+u;$('bkM').style.color=has&&d>=7?'var(--rd)':''}
+function bkRemind(){if(!(S.logs.length+S.tx.length>0)||bkDays()<7)return;const td=ymd(new Date());if(S.bkAsk===td)return;S.bkAsk=td;save();setTimeout(async()=>{if(await ask('ยังไม่ได้สำรองข้อมูลมา '+bkDays()+' วันแล้ว ข้อมูลทั้งหมดเก็บอยู่ในเครื่องนี้เท่านั้น สำรองตอนนี้เลยไหม','สำรองเลย'))doBackup()},1200)}
+async function boot(){IDB=await Promise.race([idbOpen(),new Promise(r=>setTimeout(()=>r(null),2500))]);if(IDB){Object.assign(IMG,await idbAll());await migImgs();await gcImgs()}
+render(true);try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}updBk();bkRemind()}
+function openRun(){if(!S.run)return;$('rD').value=ymd(new Date(S.run.start));$('rI').value=hm(S.run.start);$('runm').classList.remove('hide')}
+$('runEd').onclick=openRun;const closeRun=()=>$('runm').classList.add('hide');$('runX').onclick=closeRun;$('runCancel').onclick=closeRun;$('runm').onclick=e=>{if(e.target===$('runm'))closeRun()};
+$('runSave').onclick=()=>{if(!S.run){closeRun();return}const d=$('rD').value,i=$('rI').value,st=new Date(d+'T'+i).getTime();if(!d||!i||isNaN(st)){toast('กรอกวันที่และเวลาให้ครบ');return}
+if(st>Date.now()){toast('เวลาเข้างานต้องไม่เกินเวลาปัจจุบัน');return}if(S.run.br.length&&st>Math.min(...S.run.br.map(b=>b.s))){toast('เวลาเข้างานต้องก่อนช่วงพักที่บันทึกไว้');return}
+S.run.start=st;delete S.run.n8;delete S.run.n14;save();closeRun();render();sfx('save');toast('แก้เวลาเข้างานเป็น '+hm(st)+' แล้ว')};
 const GL={'':['✦','◆','✧'],alt:['✦','◆','✧'],pirate:['🪙','⚓','💰'],gold:['🪙','💰','✨'],race:['🏁','🔥','💨'],mermaid:['🐚','🫧','✨','🧜‍♀️'],bit:['★','♥','◆'],jp:['🌸','✿','✨']};
 function burst(x,y){if(RM())return;const th=document.documentElement.dataset.theme||'',g=GL[th]||GL[''],R=Math.random;for(let i=0;i<12;i++){const e=document.createElement('span');e.className='bf';e.textContent=g[i%g.length];let a=R()*6.28,d=50+R()*80,dx=Math.cos(a)*d,dy=Math.sin(a)*d-40;
 if(th==='jp'){dx=(R()-.5)*150;dy=60+R()*130}else if(th==='mermaid'){dx=(R()-.5)*90;dy=-(90+R()*140)}else if(th==='race'){dx=-(110+R()*170);dy=(R()-.5)*36}else if(th==='bit'){a=(i%8)*Math.PI/4;dx=Math.cos(a)*95;dy=Math.sin(a)*95}else if(th==='gold'){dx=(R()-.5)*130;dy=-(50+R()*110)}
@@ -511,7 +540,7 @@ for(let i=0;i<tx.length;i++){const x=tx[i],r=i+2,im=x.imgs||[],nb=x.nb==null?im.
 im.slice(0,nb).slice(0,3).forEach((d,k)=>slots.push([7+k,d]));im.slice(nb).slice(0,3).forEach((d,k)=>slots.push([10+k,d]));
 bl+=sg(x);
 rows+='<row r="'+r+'"'+(slots.length?' ht="100" customHeight="1"':'')+'>'+cs('A',r,dl(x.date))+cs('B',r,x.type==='i'?'รายรับ':'รายจ่าย')+cs('C',r,x.cat)+(x.type==='i'?cn('D',r,x.amt):'')+(x.type==='e'?cn('E',r,x.amt):'')+cn('F',r,bl)+cs('G',r,x.note||'')+'</row>';
-for(const [c,d] of slots){const b64=(d.split(',')[1]||'');if(!b64)continue;const by=Uint8Array.from(atob(b64),ch=>ch.charCodeAt(0));const [w,h]=await dimsOf(d);const k=Math.min(125/w,125/h),ew=Math.round(w*k*9525),eh=Math.round(h*k*9525);I++;media.push({n:'xl/media/image'+I+'.jpeg',d:by});
+for(const [c,d] of slots){const du=U(d),b64=(du.split(',')[1]||'');if(!b64)continue;const by=Uint8Array.from(atob(b64),ch=>ch.charCodeAt(0));const [w,h]=await dimsOf(du);const k=Math.min(125/w,125/h),ew=Math.round(w*k*9525),eh=Math.round(h*k*9525);I++;media.push({n:'xl/media/image'+I+'.jpeg',d:by});
 anch.push('<xdr:oneCellAnchor><xdr:from><xdr:col>'+c+'</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>'+(r-1)+'</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from><xdr:ext cx="'+ew+'" cy="'+eh+'"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="'+(I+1)+'" name="Picture '+I+'"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId'+I+'"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+ew+'" cy="'+eh+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>')}}
 const rr=tx.length+3;rows+='<row r="'+rr+'">'+cs('C',rr,'รวม',1)+cn('D',rr,TI)+cn('E',rr,TE)+cn('F',rr,bal)+'</row>';
 const NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
@@ -542,5 +571,5 @@ $('eX').onclick=async()=>{const f=$('eF').value,t=$('eT').value;if(!f||!t||f>t){
 try{const b=await buildXlsx(f,t),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='report_'+f+'_'+t+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('ส่งออก Excel แล้ว')}catch(e){toast('ส่งออกไม่สำเร็จ ลองใหม่อีกครั้ง')}};
 let k0='';try{k0=localStorage.getItem('tl_theme')||''}catch(e){}if(!THEMES.some(x=>x.k===k0))k0='';setTheme(k0,1);updSnd();updRem();remCheck();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-render();
+render();boot();
 </script></body></html>
