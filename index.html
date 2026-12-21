@@ -47,7 +47,7 @@ label{display:block;font-size:14px;color:var(--mu);margin-bottom:2px}
 .dy summary{display:flex;align-items:center;gap:10px;list-style:none;padding:13px 12px;margin-bottom:6px;border-radius:10px;cursor:pointer;color:var(--tx)}.dy summary::-webkit-details-marker{display:none}
 .dd{min-width:64px;font-weight:500}.dh{flex:1;color:var(--mu);font-size:14px}.dp{font:500 17px var(--fd);color:var(--gn)}.dx{padding:0 6px 10px}
 .sheet.tall{max-height:88vh;overflow-y:auto}.sh{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-#fab{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:20;width:58px;height:58px;min-height:0;padding:0;border-radius:50%;font-size:32px;line-height:1;display:grid;place-items:center;box-shadow:0 0 22px color-mix(in srgb,var(--ac) 50%,transparent),0 6px 16px rgba(0,0,0,.4)}#fab.hide{display:none}
+#fab,#fab2{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:20;width:58px;height:58px;min-height:0;padding:0;border-radius:50%;font-size:32px;line-height:1;display:grid;place-items:center;box-shadow:0 0 22px color-mix(in srgb,var(--ac) 50%,transparent),0 6px 16px rgba(0,0,0,.4)}#fab.hide,#fab2.hide{display:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .hd::before{content:var(--ic)}.hd span::after{content:var(--st)}h2::before{content:var(--h2i)}
 #p1,#p2,#p3{animation:fi .32s ease-out}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
@@ -64,7 +64,7 @@ button:active{transform:scale(.95)}
 :root[data-theme="jp"] .sum{border-radius:6px;border-left:4px solid var(--rd)}
 :root[data-theme="bit"] body::before{background:radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/16px 16px}
 :root[data-theme="bit"] body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
-:root[data-theme="bit"] button,:root[data-theme="bit"] .sum,:root[data-theme="bit"] .sheet,:root[data-theme="bit"] #toast,:root[data-theme="bit"] .seg,:root[data-theme="bit"] .dy summary,:root[data-theme="bit"] #fab,:root[data-theme="bit"] input[type=file]::file-selector-button{border-radius:0}
+:root[data-theme="bit"] button,:root[data-theme="bit"] .sum,:root[data-theme="bit"] .sheet,:root[data-theme="bit"] #toast,:root[data-theme="bit"] .seg,:root[data-theme="bit"] .dy summary,:root[data-theme="bit"] #fab,:root[data-theme="bit"] #fab2,:root[data-theme="bit"] input[type=file]::file-selector-button{border-radius:0}
 :root[data-theme="bit"] button{box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.2)}
 :root[data-theme="bit"] .sum{box-shadow:0 0 0 3px var(--bd),5px 5px 0 3px rgba(0,0,0,.4)}:root[data-theme="bit"] .sheet{box-shadow:0 0 0 4px var(--ac)}
 :root[data-theme="bit"] .big{font-size:clamp(20px,7.5vw,30px)}:root[data-theme="bit"] .sumv{font-size:clamp(16px,6vw,24px)}
@@ -157,7 +157,7 @@ button:active{transform:scale(.95)}
 <section id="p3" class="hide">
 <div class="card"><h2>สรุปข้อมูล</h2>
 <div class="sum"><div class="seg"><button data-p="d">วัน</button><button data-p="w">สัปดาห์</button><button data-p="m">เดือน</button><button data-p="c">กำหนดเอง</button></div><div class="cr hide"><label>จากวันที่<input type="date" class="cfi"></label><label>ถึงวันที่<input type="date" class="cti"></label></div><div class="mu" id="rL">รายรับ − รายจ่าย</div><div class="sumv" id="rN">฿0</div><div class="sumline">ค่าแรง <span id="rW">฿0</span> · รายรับ <span class="inc" id="rI">฿0</span> · รายจ่าย <span class="exp" id="rE">฿0</span></div></div></div>
-<div class="card" id="pstm"><h2>งบสรุปรายรับ–รายจ่าย</h2><div class="g stctl"><div><label>วันที่</label><input type="date" id="stD"></div><div style="display:flex;gap:8px;align-items:flex-end;padding-bottom:4px"><button class="s" id="stP">‹ ก่อนหน้า</button><button class="s" id="stN">ถัดไป ›</button></div></div><div id="stmt" class="stm"></div><div class="g stctl" style="margin-top:12px"><button class="p" id="stCopy">คัดลอกเป็นรูป</button><button id="stShare">แชร์ / บันทึกรูป</button></div><button id="prn" style="width:100%">พิมพ์ / บันทึกเป็น PDF</button><div id="stImg" style="margin-top:10px;text-align:center"></div></div>
+<div class="card" id="pstm"><h2>งบสรุปรายรับ–รายจ่าย</h2><div class="g stctl"><div><label>จากวันที่</label><input type="date" id="stD"></div><div><label>ถึงวันที่</label><input type="date" id="stE"></div></div><div class="stctl" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"><button class="s" id="stP">‹ ก่อนหน้า</button><button class="s" id="stN">ถัดไป ›</button><button class="s" id="stT">วันนี้</button><button class="s" id="stW">สัปดาห์นี้</button><button class="s" id="stM">เดือนนี้</button></div><div id="stmt" class="stm"></div><div class="g stctl" style="margin-top:12px"><button class="p" id="stCopy">คัดลอกเป็นรูป</button><button id="stShare">แชร์ / บันทึกรูป</button></div><button id="prn" style="width:100%">พิมพ์ / บันทึกเป็น PDF</button><div id="stImg" style="margin-top:10px;text-align:center"></div></div>
 <div class="card"><h2>เหรียญรางวัล</h2><div id="bdg" class="bdg"></div></div>
 <div class="card"><h2>ธีม</h2><div id="thc" class="chips"></div></div>
 <div class="card"><h2>เสียง</h2><div class="chips"><button class="s" id="snd"></button></div><div class="mu" style="margin-top:8px">เสียงเปลี่ยนไปตามธีม และสั่นเบาๆ บนมือถือที่รองรับ</div></div>
@@ -193,13 +193,13 @@ button:active{transform:scale(.95)}
 <label>รายละเอียด</label><input id="xN" style="width:100%;margin-bottom:8px"><div id="xImgs" style="margin-bottom:10px"></div>
 <div class="g"><div><label>รูปบิล (หลายรูปได้)</label><input type="file" id="xB" accept="image/*" multiple></div><div><label>รูปสลิป (หลายรูปได้)</label><input type="file" id="xS" accept="image/*" multiple></div></div>
 <button class="p" id="xAdd" style="width:100%">เพิ่มรายการ</button><div class="mu" id="xMsg" style="margin-top:6px"></div></div></div>
-<button id="fab" class="p hide" aria-label="เพิ่มรายการ">+</button>
+<button id="fab" class="p hide" aria-label="เพิ่มรายการ">+</button><button id="fab2" class="p" aria-label="ลงเวลาย้อนหลัง">+</button>
 <div id="adjm" class="hide"><div class="sheet tall"><div class="sh"><h2 style="margin:0;flex:1">ปรับค่าแรงรายวัน</h2><button id="adjX" class="s">ปิด</button></div>
 <div class="g"><div><label>วันที่</label><input type="date" id="aD"></div><div><label>คูณค่าแรง (เท่า)</label><input type="number" id="aM" step="any" min="0" placeholder="1"></div>
 <div><label>บวก/หัก เพิ่ม (บาท)</label><input type="number" id="aA" step="any" placeholder="0"></div><div><label>หมายเหตุ</label><input id="aN" placeholder="เช่น วันหยุดนักขัตฤกษ์"></div></div>
 <div class="mu" style="margin-bottom:14px">ตัวอย่าง: คูณ 2 = ค่าแรงวันนั้นสองเท่า · ใส่ −200 เพื่อหักเงิน · ใช้กับวันที่มีบันทึกเวลา</div>
 <div class="acts"><button class="d" id="aDel">ลบการปรับ</button><button class="p" id="aSave">บันทึก</button></div></div></div>
-<div id="logm" class="hide"><div class="sheet tall"><div class="sh"><h2 style="margin:0;flex:1">แก้ไขบันทึกเวลา</h2><button id="logX" class="s">ปิด</button></div>
+<div id="logm" class="hide"><div class="sheet tall"><div class="sh"><h2 id="lTitle" style="margin:0;flex:1">แก้ไขบันทึกเวลา</h2><button id="logX" class="s">ปิด</button></div>
 <div class="g"><div><label>วันที่เข้างาน</label><input type="date" id="lD"></div><div></div>
 <div><label>เวลาเข้า</label><input type="time" id="lI"></div><div><label>เวลาออก</label><input type="time" id="lO"></div>
 <div><label>พักรวม (นาที)</label><input type="number" id="lK" min="0" step="1" placeholder="ว่าง = ค่าเริ่มต้น"></div><div></div></div>
@@ -236,7 +236,7 @@ function calc(l){const c=S.cfg;let w=(l.end-l.start)/36e5;const bs=(l.br||[]).re
 const hr=c.type==='d'?c.rate/c.norm:c.rate;const n=Math.min(net,c.norm),o=Math.max(0,net-c.norm);
 return{net,ot:o,pay:hr*n+hr*o*c.ot,bs:has?bs:(w>5?c.brk:0)}}
 
-let PG=1;function show(p,dir){PG=p;[1,2,3].forEach(i=>{$('p'+i).classList.toggle('hide',p!==i);$('t'+i).classList.toggle('on',p===i)});$('fab').classList.toggle('hide',p!==2);window.scrollTo(0,0);if(dir){const el=$('p'+p);el.style.animation='none';void el.offsetWidth;el.style.animation='sl-'+dir+' .3s ease-out';if(el.addEventListener)el.addEventListener('animationend',()=>{el.style.animation=''},{once:true})}}
+let PG=1;function show(p,dir){PG=p;[1,2,3].forEach(i=>{$('p'+i).classList.toggle('hide',p!==i);$('t'+i).classList.toggle('on',p===i)});$('fab').classList.toggle('hide',p!==2);$('fab2').classList.toggle('hide',p!==1);window.scrollTo(0,0);if(dir){const el=$('p'+p);el.style.animation='none';void el.offsetWidth;el.style.animation='sl-'+dir+' .3s ease-out';if(el.addEventListener)el.addEventListener('animationend',()=>{el.style.animation=''},{once:true})}}
 [1,2,3].forEach(i=>$('t'+i).onclick=()=>show(i));
 $('theme').onclick=()=>{const i=THEMES.findIndex(x=>x.k===(document.documentElement.dataset.theme||''));setTheme(THEMES[(i+1)%THEMES.length].k)};
 $('mon').onchange=render;
@@ -290,10 +290,13 @@ $('xA').value=t?t.amt:'';$('xD').value=t?t.date:ymd(new Date());$('xN').value=t?
 const im=t?(t.imgs||[]):[],nb=t?(t.nb==null?im.length:t.nb):0;XE={bills:im.slice(0,nb),slips:im.slice(nb)};drawXImgs();
 $('addm').classList.remove('hide');if(!t)setTimeout(()=>$('xA').focus(),60)}
 let editLog=null,editK='';
-function openLog(id){const l=S.logs.find(x=>x.id==id);if(!l)return;editLog=l.id;const bs=(l.br||[]).reduce((a,b)=>a+((b.e||l.end)-b.s),0)/6e4+(l.bm||0);
+function openLog(id){const l=id==null?null:S.logs.find(x=>x.id==id);if(id!=null&&!l)return;editLog=l?l.id:null;$('lTitle').textContent=l?'แก้ไขบันทึกเวลา':'ลงเวลาย้อนหลัง';$('lSave').textContent=l?'บันทึก':'เพิ่มเวลา';
+if(!l){editK='';$('lD').value=ymd(new Date());$('lI').value='08:00';$('lO').value='17:00';$('lK').value='';$('logm').classList.remove('hide');return}
+const bs=(l.br||[]).reduce((a,b)=>a+((b.e||l.end)-b.s),0)/6e4+(l.bm||0);
 editK=(l.br&&l.br.length)||l.bm!=null?String(Math.round(bs)):'';$('lD').value=ymd(new Date(l.start));$('lI').value=hm(l.start);$('lO').value=hm(l.end);$('lK').value=editK;$('logm').classList.remove('hide')}
-$('lSave').onclick=()=>{const l=S.logs.find(x=>x.id===editLog);if(!l)return;const d=$('lD').value,i=$('lI').value,o=$('lO').value;if(!d||!i||!o){toast('กรอกวันที่และเวลาให้ครบ');return}
+$('lSave').onclick=()=>{const add=editLog==null,l=add?null:S.logs.find(x=>x.id===editLog);if(!add&&!l)return;const d=$('lD').value,i=$('lI').value,o=$('lO').value;if(!d||!i||!o){toast('กรอกวันที่และเวลาให้ครบ');return}
 const st=new Date(d+'T'+i).getTime();let en=new Date(d+'T'+o).getTime();if(en<=st)en+=864e5;
+if(add){const k0=$('lK').value;S.logs.push({id:Date.now(),start:st,end:en,bm:k0===''?null:Math.max(0,parseFloat(k0)||0)});save();$('logm').classList.add('hide');render();sfx('save');toast('เพิ่มเวลาย้อนหลังแล้ว · '+d.slice(8)+'/'+d.slice(5,7));return}
 const same=d===ymd(new Date(l.start))&&i===hm(l.start)&&o===hm(l.end),k=$('lK').value;
 if(!same){l.start=st;l.end=en}
 if(!(l.br&&l.br.length&&k===editK&&same)){l.br=[];if(k==='')delete l.bm;else l.bm=Math.max(0,parseFloat(k)||0)}
@@ -301,7 +304,7 @@ save();$('logm').classList.add('hide');render();sfx('save');toast('แก้ไ�
 const closeLog=()=>$('logm').classList.add('hide');$('logX').onclick=closeLog;$('lCancel').onclick=closeLog;$('logm').onclick=e=>{if(e.target===$('logm'))closeLog()};
 ['q','fT'].forEach(i=>$(i).oninput=render);
 $('bigX').onclick=()=>$('big').classList.add('hide');
-$('fab').onclick=()=>openTx(null);
+$('fab').onclick=()=>openTx(null);$('fab2').onclick=()=>openLog(null);
 $('addX').onclick=()=>$('addm').classList.add('hide');$('addm').onclick=e=>{if(e.target===$('addm'))$('addm').classList.add('hide')};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.per=b.dataset.p;if(S.per==='c'&&!S.cf){S.cf=mon()+'-01';S.ct=ymd(new Date())}save();render()});
 document.querySelectorAll('.cfi').forEach(i=>i.onchange=()=>{S.cf=i.value;if(!S.ct||S.ct<S.cf)S.ct=S.cf;save();render()});
@@ -419,23 +422,29 @@ $('adjList').innerHTML=ak.length?ak.map(d=>{const a=S.adj[d];return '<div class=
 document.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>openAdj(b.dataset.adj));
 document.querySelectorAll('[data-ae]').forEach(b=>b.onclick=()=>openAdj(b.dataset.ae));
 document.querySelectorAll('[data-ad]').forEach(b=>b.onclick=async()=>{if(await ask('ลบการปรับค่าแรงวันนี้ใช่ไหม','ลบ')){delete S.adj[b.dataset.ad];save();render();sfx('del');toast('ลบแล้ว')}})}
-function stData(){const d=$('stD').value||ymd(new Date()),sg=t=>t.type==='i'?t.amt:-t.amt,before=S.init+S.tx.filter(t=>t.date<d).reduce((a,t)=>a+sg(t),0);
-const dayTx=S.tx.filter(t=>t.date===d),ex=dayTx.filter(t=>t.type==='e'),I=dayTx.filter(t=>t.type==='i').reduce((a,t)=>a+t.amt,0),E=ex.reduce((a,t)=>a+t.amt,0);return{d,before,I,ex,E,close:before+I-E}}
+function stData(){let a=$('stD').value||ymd(new Date()),b=$('stE').value||a;if(a>b)[a,b]=[b,a];
+const sg=t=>t.type==='i'?t.amt:-t.amt,before=S.init+S.tx.filter(t=>t.date<a).reduce((x,t)=>x+sg(t),0),
+rt=S.tx.filter(t=>t.date>=a&&t.date<=b).sort((x,y)=>x.date.localeCompare(y.date)||x.id-y.id),
+inc=rt.filter(t=>t.type==='i'),ex=rt.filter(t=>t.type==='e'),I=inc.reduce((x,t)=>x+t.amt,0),E=ex.reduce((x,t)=>x+t.amt,0);
+return{a,b,multi:a!==b,before,inc,ex,I,E,close:before+I-E}}
 const tpB=x=>{const q=x.split('-');return q[2]+'/'+q[1]+'/'+(+q[0]+543)},ppB=v=>v<0?'('+fmt(-v)+')':fmt(v);
-function drawStmt(){const D=stData(),row=(l,v,c)=>'<tr class="'+(c||'')+'"><td>'+l+'</td><td>'+(v==null?'':ppB(v))+'</td></tr>';
-$('stmt').innerHTML='<div class="stt">งบสรุปรายรับ–รายจ่าย</div><div class="sts">ประจำวันที่ '+tpB(D.d)+'</div><table><tr class="hd2"><td>รายการ</td><td>จำนวนเงิน (บาท)</td></tr>'
-+row('<b>ยอดตั้งต้น</b>',D.before)+(D.I>0?row('บวก: รายรับของวันนั้น',D.I):'')+row('<b>รายการจ่าย</b>',null)
-+(D.ex.length?D.ex.map(t=>row('&emsp;'+esc(t.cat)+(t.note?' – '+esc(t.note):''),t.amt)).join(''):row('&emsp;<i>ไม่มีรายการจ่าย</i>',null))
-+row('รวมรายการจ่าย',D.E,'tot')+row('<b>ยอดคงเหลือ</b>',D.close,'net')+'</table><div class="stf">พิมพ์เมื่อ '+tpB(ymd(new Date()))+' '+hm(Date.now())+' น. · จากแอปลงเวลางานและบัญชี</div>'}
-function stCanvas(){const D=stData(),sc=2,W=720,PAD=36,FF="system-ui,'Noto Sans Thai','Sarabun',Tahoma,sans-serif";
-const rows=[['b','ยอดตั้งต้น',D.before]];if(D.I>0)rows.push(['n','บวก: รายรับของวันนั้น',D.I]);rows.push(['b','รายการจ่าย',null]);
-if(D.ex.length)D.ex.forEach(t=>rows.push(['i','    '+t.cat+(t.note?' – '+t.note:''),t.amt]));else rows.push(['i','    ไม่มีรายการจ่าย',null]);
-rows.push(['t','รวมรายการจ่าย',D.E],['f','ยอดคงเหลือ',D.close]);
-const RH=44,top=130,H=top+20+rows.length*RH+70,c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const x=c.getContext('2d');x.scale(sc,sc);
-x.fillStyle='#fcfbf7';x.fillRect(0,0,W,H);x.fillStyle='#1b1b1b';x.textAlign='center';x.font='700 28px '+FF;x.fillText('งบสรุปรายรับ–รายจ่าย',W/2,56);x.fillStyle='#444';x.font='20px '+FF;x.fillText('ประจำวันที่ '+tpB(D.d),W/2,90);
+const stSub=D=>D.multi?'สำหรับงวด '+tpB(D.a)+' ถึง '+tpB(D.b):'ประจำวันที่ '+tpB(D.a);
+const stLab=(t,m)=>(m?t.date.slice(8)+'/'+t.date.slice(5,7)+' · ':'')+t.cat+(t.note?' – '+t.note:'');
+function stRows(D){const r=[['b','ยอดตั้งต้น',D.before],['b','รายรับ',null]];
+if(D.inc.length)D.inc.forEach(t=>r.push(['i',stLab(t,D.multi),t.amt]));else r.push(['i','ไม่มีรายรับ',null]);
+r.push(['t','รวมรายรับ',D.I],['b','รายการจ่าย',null]);
+if(D.ex.length)D.ex.forEach(t=>r.push(['i',stLab(t,D.multi),t.amt]));else r.push(['i','ไม่มีรายการจ่าย',null]);
+r.push(['t','รวมรายการจ่าย',D.E],['f','ยอดคงเหลือ',D.close]);return r}
+function drawStmt(){const D=stData(),R=stRows(D);
+$('stmt').innerHTML='<div class="stt">งบสรุปรายรับ–รายจ่าย</div><div class="sts">'+stSub(D)+'</div><table><tr class="hd2"><td>รายการ</td><td>จำนวนเงิน (บาท)</td></tr>'
++R.map(r=>'<tr class="'+(r[0]==='t'?'tot':r[0]==='f'?'net':'')+'"><td>'+(r[0]==='b'?'<b>'+esc(r[1])+'</b>':r[0]==='i'?'&emsp;'+(r[2]==null?'<i>'+esc(r[1])+'</i>':esc(r[1])):esc(r[1]))+'</td><td>'+(r[2]==null?'':ppB(r[2]))+'</td></tr>').join('')
++'</table><div class="stf">พิมพ์เมื่อ '+tpB(ymd(new Date()))+' '+hm(Date.now())+' น. · จากแอปลงเวลางานและบัญชี</div>'}
+function stCanvas(){const D=stData(),rows=stRows(D),W=720,PAD=36,FF="system-ui,'Noto Sans Thai','Sarabun',Tahoma,sans-serif",RH=44,top=130,H=top+20+rows.length*RH+70,
+sc=Math.max(.5,Math.min(2,12000/H,Math.sqrt(1.4e7/(W*H)))),c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);const x=c.getContext('2d');x.scale(sc,sc);
+x.fillStyle='#fcfbf7';x.fillRect(0,0,W,H);x.fillStyle='#1b1b1b';x.textAlign='center';x.font='700 28px '+FF;x.fillText('งบสรุปรายรับ–รายจ่าย',W/2,56);x.fillStyle='#444';x.font='20px '+FF;x.fillText(stSub(D),W/2,90);
 x.textAlign='left';x.fillStyle='#1b1b1b';x.font='700 18px '+FF;x.fillText('รายการ',PAD,top);x.textAlign='right';x.fillText('จำนวนเงิน (บาท)',W-PAD,top);x.fillRect(PAD,top+10,W-2*PAD,1.5);
 let y=top+10;rows.forEach(r=>{y+=RH;const k=r[0];x.textAlign='left';x.fillStyle='#1b1b1b';x.font=(k==='b'||k==='t'||k==='f'?'700 ':'')+'22px '+FF;
-let lab=r[1];while(x.measureText(lab).width>W-2*PAD-190&&lab.length>4)lab=lab.slice(0,-2);if(lab!==r[1])lab+='…';
+const pre=k==='i'?'    ':'';let lab=pre+r[1];while(x.measureText(lab).width>W-2*PAD-190&&lab.length>4)lab=lab.slice(0,-2);if(lab!==pre+r[1])lab+='…';
 x.fillText(lab,PAD,y-14);if(r[2]!=null){x.textAlign='right';x.fillText(ppB(r[2]),W-PAD,y-14)}
 if(k==='t')x.fillRect(PAD,y-RH+6,W-2*PAD,1.5);if(k==='f'){x.fillRect(PAD,y-RH+6,W-2*PAD,1.5);x.fillRect(PAD,y+2,W-2*PAD,1.5);x.fillRect(PAD,y+7,W-2*PAD,1.5)}});
 x.textAlign='center';x.fillStyle='#777';x.font='16px '+FF;x.fillText('พิมพ์เมื่อ '+tpB(ymd(new Date()))+' '+hm(Date.now())+' น. · จากแอปลงเวลางานและบัญชี',W/2,H-24);return c}
@@ -443,9 +452,15 @@ const stBlob=()=>new Promise(r=>stCanvas().toBlob(r,'image/png'));
 function showStImg(){$('stImg').innerHTML='<img alt="งบสรุป" style="max-width:100%;border-radius:8px" src="'+stCanvas().toDataURL('image/png')+'"><div class="mu" style="margin-top:6px">กดค้างที่รูปเพื่อคัดลอกหรือบันทึก</div>'}
 $('stCopy').onclick=async()=>{try{const b=await stBlob();if(navigator.clipboard&&globalThis.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('คัดลอกรูปแล้ว วางในแชทได้เลย');sfx('save')}else throw 0}catch(e){showStImg();toast('คัดลอกอัตโนมัติไม่ได้ กดค้างที่รูปด้านล่าง')}};
 $('stShare').onclick=async()=>{try{const b=await stBlob(),f=new File([b],'statement_'+($('stD').value||ymd(new Date()))+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'งบสรุปรายรับ–รายจ่าย'});else{showStImg();toast('กดค้างที่รูปเพื่อบันทึก')}}catch(e){if(e&&e.name!=='AbortError'){showStImg();toast('กดค้างที่รูปเพื่อบันทึก')}}};
-$('stD').value=ymd(new Date());$('stD').onchange=()=>{$('stImg').innerHTML='';drawStmt()};
-const stGo=n=>{const t=new Date(($('stD').value||ymd(new Date()))+'T00:00');t.setDate(t.getDate()+n);$('stD').value=ymd(t);drawStmt()};
+$('stD').value=$('stE').value=ymd(new Date());
+const stUp=()=>{$('stImg').innerHTML='';drawStmt()};
+$('stD').onchange=()=>{if(!$('stE').value||$('stE').value<$('stD').value)$('stE').value=$('stD').value;stUp()};
+$('stE').onchange=()=>{if(!$('stD').value||$('stE').value<$('stD').value)$('stD').value=$('stE').value;stUp()};
+const stGo=n=>{const a=new Date($('stD').value+'T00:00'),b=new Date($('stE').value+'T00:00'),span=Math.round((b-a)/864e5)+1;a.setDate(a.getDate()+n*span);b.setDate(b.getDate()+n*span);$('stD').value=ymd(a);$('stE').value=ymd(b);stUp()};
 $('stP').onclick=()=>stGo(-1);$('stN').onclick=()=>stGo(1);
+$('stT').onclick=()=>{$('stD').value=$('stE').value=ymd(new Date());stUp()};
+$('stW').onclick=()=>{const t=new Date(),m=new Date(t.getFullYear(),t.getMonth(),t.getDate()-(t.getDay()+6)%7),e=new Date(m.getFullYear(),m.getMonth(),m.getDate()+6);$('stD').value=ymd(m);$('stE').value=ymd(e);stUp()};
+$('stM').onclick=()=>{const t=new Date();$('stD').value=ymd(new Date(t.getFullYear(),t.getMonth(),1));$('stE').value=ymd(new Date(t.getFullYear(),t.getMonth()+1,0));stUp()};
 $('prn').onclick=()=>{try{window.print()}catch(e){toast('เครื่องนี้ไม่รองรับการพิมพ์')}};
 function notify(t,b){toast(t+' · '+b);if(document.hidden&&typeof Notification!=='undefined'&&Notification.permission==='granted'){const o={body:b,icon:'icon-192.png',tag:'tl'};if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification(t,o)).catch(()=>{});else try{new Notification(t,o)}catch(e){}}else sfx('save')}
 function remCheck(){const R=S.rem;if(!R||!R.on)return;const now=Date.now();
